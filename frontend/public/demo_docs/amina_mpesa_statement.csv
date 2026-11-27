@@ -1,0 +1,199 @@
+Receipt No.,Completion Time,Details,Transaction Status,Paid In (KES),Withdrawn (KES),Balance (KES)
+SG892101MP,2026-08-30 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3200.00,0.00,45700.00
+SG892102MP,2026-08-30 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2850.00,0.00,48550.00
+SG892103MP,2026-08-31 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3373.00,0.00,51923.00
+SG892104MP,2026-08-31 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3091.00,0.00,55014.00
+SG892105MP,2026-09-01 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3546.00,0.00,58560.00
+SG892106MP,2026-09-01 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3332.00,0.00,61892.00
+SG892107NP,2026-09-01 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,50392.00
+SG892108MP,2026-09-02 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3719.00,0.00,54111.00
+SG892109MP,2026-09-02 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3573.00,0.00,57684.00
+SG892110MP,2026-09-03 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3892.00,0.00,61576.00
+SG892111MP,2026-09-03 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2934.00,0.00,64510.00
+SG892112MP,2026-09-04 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4065.00,0.00,68575.00
+SG892113MP,2026-09-04 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3175.00,0.00,71750.00
+SG892114MP,2026-09-05 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3288.00,0.00,75038.00
+SG892115MP,2026-09-05 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3416.00,0.00,78454.00
+SG892116MP,2026-09-06 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3461.00,0.00,81915.00
+SG892117MP,2026-09-06 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3657.00,0.00,85572.00
+SG892118NP,2026-09-06 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,74072.00
+SG892119MP,2026-09-07 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3634.00,0.00,77706.00
+SG892120MP,2026-09-07 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3018.00,0.00,80724.00
+SG892121MP,2026-09-08 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3807.00,0.00,84531.00
+SG892122MP,2026-09-08 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3259.00,0.00,87790.00
+SG892123MP,2026-09-09 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3980.00,0.00,91770.00
+SG892124MP,2026-09-09 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3500.00,0.00,95270.00
+SG892125MP,2026-09-10 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3203.00,0.00,98473.00
+SG892126MP,2026-09-10 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2861.00,0.00,101334.00
+SG892127MP,2026-09-11 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3376.00,0.00,104710.00
+SG892128MP,2026-09-11 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3102.00,0.00,107812.00
+SG892129NP,2026-09-11 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,96312.00
+SG892130MP,2026-09-12 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3549.00,0.00,99861.00
+SG892131MP,2026-09-12 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3343.00,0.00,103204.00
+SG892132MP,2026-09-13 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3722.00,0.00,106926.00
+SG892133MP,2026-09-13 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3584.00,0.00,110510.00
+SG892134MP,2026-09-14 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3895.00,0.00,114405.00
+SG892135MP,2026-09-14 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2945.00,0.00,117350.00
+SG892136MP,2026-09-15 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4068.00,0.00,121418.00
+SG892137MP,2026-09-15 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3186.00,0.00,124604.00
+SG892138MP,2026-09-16 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3291.00,0.00,127895.00
+SG892139MP,2026-09-16 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3427.00,0.00,131322.00
+SG892140NP,2026-09-16 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,119822.00
+SG892141MP,2026-09-17 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3464.00,0.00,123286.00
+SG892142MP,2026-09-17 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3668.00,0.00,126954.00
+SG892143MP,2026-09-18 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3637.00,0.00,130591.00
+SG892144MP,2026-09-18 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3029.00,0.00,133620.00
+SG892145MP,2026-09-19 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3810.00,0.00,137430.00
+SG892146MP,2026-09-19 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3270.00,0.00,140700.00
+SG892147MP,2026-09-20 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3983.00,0.00,144683.00
+SG892148MP,2026-09-20 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3511.00,0.00,148194.00
+SG892149MP,2026-09-21 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3206.00,0.00,151400.00
+SG892150MP,2026-09-21 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2872.00,0.00,154272.00
+SG892151NP,2026-09-21 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,142772.00
+SG892152MP,2026-09-22 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3379.00,0.00,146151.00
+SG892153MP,2026-09-22 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3113.00,0.00,149264.00
+SG892154MP,2026-09-23 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3552.00,0.00,152816.00
+SG892155MP,2026-09-23 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3354.00,0.00,156170.00
+SG892156MP,2026-09-24 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3725.00,0.00,159895.00
+SG892157MP,2026-09-24 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3595.00,0.00,163490.00
+SG892158MP,2026-09-25 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3898.00,0.00,167388.00
+SG892159MP,2026-09-25 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2956.00,0.00,170344.00
+SG892160MP,2026-09-26 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4071.00,0.00,174415.00
+SG892161MP,2026-09-26 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3197.00,0.00,177612.00
+SG892162NP,2026-09-26 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,166112.00
+SG892163MP,2026-09-27 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3294.00,0.00,169406.00
+SG892164MP,2026-09-27 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3438.00,0.00,172844.00
+SG892165MP,2026-09-28 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3467.00,0.00,176311.00
+SG892166MP,2026-09-28 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3679.00,0.00,179990.00
+SG892167MP,2026-09-29 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3640.00,0.00,183630.00
+SG892168MP,2026-09-29 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3040.00,0.00,186670.00
+SG892169MP,2026-09-30 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3813.00,0.00,190483.00
+SG892170MP,2026-09-30 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3281.00,0.00,193764.00
+SG892171MP,2026-10-01 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3986.00,0.00,197750.00
+SG892172MP,2026-10-01 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3522.00,0.00,201272.00
+SG892173NP,2026-10-01 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,189772.00
+SG892174MP,2026-10-02 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3209.00,0.00,192981.00
+SG892175MP,2026-10-02 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2883.00,0.00,195864.00
+SG892176MP,2026-10-03 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3382.00,0.00,199246.00
+SG892177MP,2026-10-03 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3124.00,0.00,202370.00
+SG892178MP,2026-10-04 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3555.00,0.00,205925.00
+SG892179MP,2026-10-04 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3365.00,0.00,209290.00
+SG892180MP,2026-10-05 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3728.00,0.00,213018.00
+SG892181MP,2026-10-05 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3606.00,0.00,216624.00
+SG892182MP,2026-10-06 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3901.00,0.00,220525.00
+SG892183MP,2026-10-06 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2967.00,0.00,223492.00
+SG892184NP,2026-10-06 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,211992.00
+SG892185MP,2026-10-07 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4074.00,0.00,216066.00
+SG892186MP,2026-10-07 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3208.00,0.00,219274.00
+SG892187MP,2026-10-08 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3297.00,0.00,222571.00
+SG892188MP,2026-10-08 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3449.00,0.00,226020.00
+SG892189MP,2026-10-09 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3470.00,0.00,229490.00
+SG892190MP,2026-10-09 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3690.00,0.00,233180.00
+SG892191MP,2026-10-10 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3643.00,0.00,236823.00
+SG892192MP,2026-10-10 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3051.00,0.00,239874.00
+SG892193MP,2026-10-11 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3816.00,0.00,243690.00
+SG892194MP,2026-10-11 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3292.00,0.00,246982.00
+SG892195NP,2026-10-11 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,235482.00
+SG892196MP,2026-10-12 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3989.00,0.00,239471.00
+SG892197MP,2026-10-12 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3533.00,0.00,243004.00
+SG892198MP,2026-10-13 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3212.00,0.00,246216.00
+SG892199MP,2026-10-13 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2894.00,0.00,249110.00
+SG892200MP,2026-10-14 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3385.00,0.00,252495.00
+SG892201MP,2026-10-14 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3135.00,0.00,255630.00
+SG892202MP,2026-10-15 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3558.00,0.00,259188.00
+SG892203MP,2026-10-15 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3376.00,0.00,262564.00
+SG892204MP,2026-10-16 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3731.00,0.00,266295.00
+SG892205MP,2026-10-16 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3617.00,0.00,269912.00
+SG892206NP,2026-10-16 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,258412.00
+SG892207MP,2026-10-17 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3904.00,0.00,262316.00
+SG892208MP,2026-10-17 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2978.00,0.00,265294.00
+SG892209MP,2026-10-18 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4077.00,0.00,269371.00
+SG892210MP,2026-10-18 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3219.00,0.00,272590.00
+SG892211MP,2026-10-19 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3300.00,0.00,275890.00
+SG892212MP,2026-10-19 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3460.00,0.00,279350.00
+SG892213MP,2026-10-20 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3473.00,0.00,282823.00
+SG892214MP,2026-10-20 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3701.00,0.00,286524.00
+SG892215MP,2026-10-21 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3646.00,0.00,290170.00
+SG892216MP,2026-10-21 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3062.00,0.00,293232.00
+SG892217NP,2026-10-21 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,281732.00
+SG892218MP,2026-10-22 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3819.00,0.00,285551.00
+SG892219MP,2026-10-22 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3303.00,0.00,288854.00
+SG892220MP,2026-10-23 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3992.00,0.00,292846.00
+SG892221MP,2026-10-23 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3544.00,0.00,296390.00
+SG892222MP,2026-10-24 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3215.00,0.00,299605.00
+SG892223MP,2026-10-24 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2905.00,0.00,302510.00
+SG892224MP,2026-10-25 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3388.00,0.00,305898.00
+SG892225MP,2026-10-25 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3146.00,0.00,309044.00
+SG892226MP,2026-10-26 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3561.00,0.00,312605.00
+SG892227MP,2026-10-26 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3387.00,0.00,315992.00
+SG892228NP,2026-10-26 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,304492.00
+SG892229MP,2026-10-27 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3734.00,0.00,308226.00
+SG892230MP,2026-10-27 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3628.00,0.00,311854.00
+SG892231MP,2026-10-28 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3907.00,0.00,315761.00
+SG892232MP,2026-10-28 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2989.00,0.00,318750.00
+SG892233MP,2026-10-29 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4080.00,0.00,322830.00
+SG892234MP,2026-10-29 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3230.00,0.00,326060.00
+SG892235MP,2026-10-30 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3303.00,0.00,329363.00
+SG892236MP,2026-10-30 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3471.00,0.00,332834.00
+SG892237MP,2026-10-31 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3476.00,0.00,336310.00
+SG892238MP,2026-10-31 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3712.00,0.00,340022.00
+SG892239NP,2026-10-31 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,328522.00
+SG892240MP,2026-11-01 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3649.00,0.00,332171.00
+SG892241MP,2026-11-01 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3073.00,0.00,335244.00
+SG892242MP,2026-11-02 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3822.00,0.00,339066.00
+SG892243MP,2026-11-02 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3314.00,0.00,342380.00
+SG892244MP,2026-11-03 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3995.00,0.00,346375.00
+SG892245MP,2026-11-03 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3555.00,0.00,349930.00
+SG892246MP,2026-11-04 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3218.00,0.00,353148.00
+SG892247MP,2026-11-04 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2916.00,0.00,356064.00
+SG892248MP,2026-11-05 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3391.00,0.00,359455.00
+SG892249MP,2026-11-05 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3157.00,0.00,362612.00
+SG892250NP,2026-11-05 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,351112.00
+SG892251MP,2026-11-06 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3564.00,0.00,354676.00
+SG892252MP,2026-11-06 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3398.00,0.00,358074.00
+SG892253MP,2026-11-07 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3737.00,0.00,361811.00
+SG892254MP,2026-11-07 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3639.00,0.00,365450.00
+SG892255MP,2026-11-08 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3910.00,0.00,369360.00
+SG892256MP,2026-11-08 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3000.00,0.00,372360.00
+SG892257MP,2026-11-09 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4083.00,0.00,376443.00
+SG892258MP,2026-11-09 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3241.00,0.00,379684.00
+SG892259MP,2026-11-10 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3306.00,0.00,382990.00
+SG892260MP,2026-11-10 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3482.00,0.00,386472.00
+SG892261NP,2026-11-10 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,374972.00
+SG892262MP,2026-11-11 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3479.00,0.00,378451.00
+SG892263MP,2026-11-11 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3723.00,0.00,382174.00
+SG892264MP,2026-11-12 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3652.00,0.00,385826.00
+SG892265MP,2026-11-12 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3084.00,0.00,388910.00
+SG892266MP,2026-11-13 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3825.00,0.00,392735.00
+SG892267MP,2026-11-13 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3325.00,0.00,396060.00
+SG892268MP,2026-11-14 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3998.00,0.00,400058.00
+SG892269MP,2026-11-14 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3566.00,0.00,403624.00
+SG892270MP,2026-11-15 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3221.00,0.00,406845.00
+SG892271MP,2026-11-15 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2927.00,0.00,409772.00
+SG892272NP,2026-11-15 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,398272.00
+SG892273MP,2026-11-16 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3394.00,0.00,401666.00
+SG892274MP,2026-11-16 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3168.00,0.00,404834.00
+SG892275MP,2026-11-17 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3567.00,0.00,408401.00
+SG892276MP,2026-11-17 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3409.00,0.00,411810.00
+SG892277MP,2026-11-18 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3740.00,0.00,415550.00
+SG892278MP,2026-11-18 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3650.00,0.00,419200.00
+SG892279MP,2026-11-19 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3913.00,0.00,423113.00
+SG892280MP,2026-11-19 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3011.00,0.00,426124.00
+SG892281MP,2026-11-20 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4086.00,0.00,430210.00
+SG892282MP,2026-11-20 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3252.00,0.00,433462.00
+SG892283NP,2026-11-20 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,421962.00
+SG892284MP,2026-11-21 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3309.00,0.00,425271.00
+SG892285MP,2026-11-21 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3493.00,0.00,428764.00
+SG892286MP,2026-11-22 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3482.00,0.00,432246.00
+SG892287MP,2026-11-22 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2854.00,0.00,435100.00
+SG892288MP,2026-11-23 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3655.00,0.00,438755.00
+SG892289MP,2026-11-23 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3095.00,0.00,441850.00
+SG892290MP,2026-11-24 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3828.00,0.00,445678.00
+SG892291MP,2026-11-24 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3336.00,0.00,449014.00
+SG892292MP,2026-11-25 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,4001.00,0.00,453015.00
+SG892293MP,2026-11-25 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3577.00,0.00,456592.00
+SG892294NP,2026-11-25 14:05:19,Pay Bill 400200 - Nairobi Flour Mills Ltd (50kg Wheat Flour),Completed,0.00,11500.00,445092.00
+SG892295MP,2026-11-26 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3224.00,0.00,448316.00
+SG892296MP,2026-11-26 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,2938.00,0.00,451254.00
+SG892297MP,2026-11-27 11:42:10,Merchant Till #892114 - Morning Bakery Sales (19 txns),Completed,3397.00,0.00,454651.00
+SG892298MP,2026-11-27 19:18:44,Merchant Till #892114 - Evening Bread & Flour Sales (20 txns),Completed,3179.00,0.00,457830.00

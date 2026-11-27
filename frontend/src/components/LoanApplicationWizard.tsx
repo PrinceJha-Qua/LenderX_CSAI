@@ -14,10 +14,11 @@ export default function LoanApplicationWizard() {
   // Simulated Loan Review steps
   useEffect(() => {
     if (step === 3) {
+      const uploadedName = file ? file.name : 'kibera_bakery_mpesa_statement.pdf';
       const logs = [
         "[AWS API Gateway] Received loan request",
         "[AWS Lambda] Started loan review program",
-        "[S3] Saved encrypted file (deletes after 7 days)",
+        `[S3] Saved encrypted file "${uploadedName}" (deletes after 7 days)`,
         "[AWS Textract] Read text and tables from file",
         "[Amazon Bedrock] Pulled sales speed and cost numbers",
         "[Zod Check] Verified all numbers match the required format",
@@ -177,6 +178,33 @@ export default function LoanApplicationWizard() {
                   </span>
                   <span className="text-xs text-slate-500">Works with PDF, JPG, or CSV files (like M-Pesa exports).</span>
                 </label>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
+                <span className="font-semibold text-slate-800 block mb-1.5">Need a sample demo file? Download one:</span>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href="/demo_docs/kibera_bakery_mpesa_statement.pdf"
+                    download
+                    className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-[11px] transition"
+                  >
+                    M-Pesa Statement (PDF)
+                  </a>
+                  <a
+                    href="/demo_docs/amina_mpesa_statement.csv"
+                    download
+                    className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-[11px] transition"
+                  >
+                    M-Pesa Export (CSV)
+                  </a>
+                  <a
+                    href="/demo_docs/nairobi_flour_mills_invoice.jpg"
+                    download
+                    className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-[11px] transition"
+                  >
+                    Supplier Invoice (JPG)
+                  </a>
+                </div>
               </div>
 
               <div className="flex items-center gap-3">
