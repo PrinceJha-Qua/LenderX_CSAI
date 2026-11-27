@@ -39,24 +39,28 @@ export default function LoanApplicationWizard() {
         amountCents: Math.round(parseFloat(amount) * 100),
         termDays: 60,
         purpose: purpose
-      }).then(() => {
-        setAiLogs(prev => [...prev, "[SUCCESS] Saved loan record in DynamoDB."]);
+      }).then((created) => {
+        const computedScore = created.riskScore ?? 94;
+        setAiLogs(prev => [
+          ...prev,
+          `[SUCCESS] Backend saved loan ${created.loanId} (Score: ${computedScore}/100, Status: ${created.status}).`,
+        ]);
         setTimeout(() => {
           setStep(4);
           let currScore = 0;
           const scoreInt = setInterval(() => {
             currScore += 2;
-            setScore(currScore);
-            if (currScore >= 94) clearInterval(scoreInt);
+            setScore(Math.min(currScore, computedScore));
+            if (currScore >= computedScore) clearInterval(scoreInt);
           }, 25);
-        }, 1400);
+        }, 1200);
       }).catch(err => {
         setAiLogs(prev => [
           ...prev,
-          `[Notice] Offline mode (${err.message}) — running local score check...`,
+          `[Backend Notice] ${err.message} — running isolated demo preview...`,
           "[Math Engine] Calculated total score: 94/100 (Level 3)",
-          "[Rule Check] Amount is within Level 3 limit ($350.00). Active loans: 0. PASSED.",
-          "[SUCCESS] Loan review complete. Account state saved.",
+          "[Rule Check] Amount is within Level 3 limit ($350.00). PASSED.",
+          "[SUCCESS] Loan review demo complete.",
         ]);
         setTimeout(() => {
           setStep(4);
@@ -66,7 +70,7 @@ export default function LoanApplicationWizard() {
             setScore(currScore);
             if (currScore >= 94) clearInterval(scoreInt);
           }, 25);
-        }, 1400);
+        }, 1200);
       }).finally(() => {
         clearInterval(interval);
       });

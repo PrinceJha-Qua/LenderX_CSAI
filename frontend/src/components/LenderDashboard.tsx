@@ -1,112 +1,130 @@
-import React, { useState } from 'react';
-import { fundLoan } from '../services/api';
+import React, { useState, useEffect, useCallback } from 'react';
+import { fundLoan, getLenderState, type MarketplaceLoanItem } from '../services/api';
 
-interface MarketplaceLoan {
-  id: string;
-  borrower: string;
-  sector: string;
-  location: string;
-  amount: number;
-  termDays: number;
-  riskScore: number;
-  tier: number;
-  purpose: string;
-  funded: boolean;
-}
+const FALLBACK_LOANS: MarketplaceLoanItem[] = [
+  {
+    id: 'L-2024-0941',
+    borrower: 'Kibera Artisan Bakery (Amina M.)',
+    sector: 'Food Shop and Grain',
+    location: 'Nairobi, Kenya',
+    amount: 250,
+    amountCents: 25000,
+    termDays: 60,
+    riskScore: 94,
+    tier: 3,
+    purpose: 'Buy bulk flour and add grain storage',
+    funded: false,
+    status: 'APPROVED',
+  },
+  {
+    id: 'L-2024-0942',
+    borrower: 'Sun-Agri Solar Group',
+    sector: 'Solar Water Pumps',
+    location: 'Kisumu, Kenya',
+    amount: 750,
+    amountCents: 75000,
+    termDays: 90,
+    riskScore: 88,
+    tier: 4,
+    purpose: 'Replace shared solar water pump',
+    funded: false,
+    status: 'APPROVED',
+  },
+  {
+    id: 'L-2024-0943',
+    borrower: 'Dukore Neza Craft Group',
+    sector: 'Cloth and Crafts',
+    location: 'Kigali, Rwanda',
+    amount: 350,
+    amountCents: 35000,
+    termDays: 60,
+    riskScore: 91,
+    tier: 3,
+    purpose: 'Buy dyed cotton yarn in bulk',
+    funded: false,
+    status: 'APPROVED',
+  },
+  {
+    id: 'L-2024-0944',
+    borrower: 'Meru Dairy Hub',
+    sector: 'Milk Cold Storage',
+    location: 'Meru, Kenya',
+    amount: 150,
+    amountCents: 15000,
+    termDays: 45,
+    riskScore: 82,
+    tier: 2,
+    purpose: 'Buy milk cooling tank',
+    funded: false,
+    status: 'APPROVED',
+  },
+  {
+    id: 'L-2024-0945',
+    borrower: 'Nyanza Milling Co.',
+    sector: 'Clean Power Grain Mill',
+    location: 'Homa Bay, Kenya',
+    amount: 500,
+    amountCents: 50000,
+    termDays: 60,
+    riskScore: 86,
+    tier: 3,
+    purpose: 'Buy backup battery for grain mill',
+    funded: false,
+    status: 'APPROVED',
+  },
+];
 
 export default function LenderDashboard() {
   const [activeTab, setActiveTab] = useState<'Marketplace' | 'Portfolio'>('Marketplace');
   const [toast, setToast] = useState('');
   const [loadingLoanId, setLoadingLoanId] = useState<string | null>(null);
+  const [backendConnected, setBackendConnected] = useState(false);
+  const [totalPoolDollars, setTotalPoolDollars] = useState(25000);
   const [deployedCapital, setDeployedCapital] = useState(18450);
+  const [marketplaceLoans, setMarketplaceLoans] = useState<MarketplaceLoanItem[]>(FALLBACK_LOANS);
 
-  const [marketplaceLoans, setMarketplaceLoans] = useState<MarketplaceLoan[]>([
-    {
-      id: 'L-2024-0941',
-      borrower: 'Kibera Artisan Bakery (Amina M.)',
-      sector: 'Food Shop and Grain',
-      location: 'Nairobi, Kenya',
-      amount: 250,
-      termDays: 60,
-      riskScore: 94,
-      tier: 3,
-      purpose: 'Buy bulk flour and add grain storage',
-      funded: false
-    },
-    {
-      id: 'L-2024-0942',
-      borrower: 'Sun-Agri Solar Group',
-      sector: 'Solar Water Pumps',
-      location: 'Kisumu, Kenya',
-      amount: 750,
-      termDays: 90,
-      riskScore: 88,
-      tier: 4,
-      purpose: 'Replace shared solar water pump',
-      funded: false
-    },
-    {
-      id: 'L-2024-0943',
-      borrower: 'Dukore Neza Craft Group',
-      sector: 'Cloth and Crafts',
-      location: 'Kigali, Rwanda',
-      amount: 350,
-      termDays: 60,
-      riskScore: 91,
-      tier: 3,
-      purpose: 'Buy dyed cotton yarn in bulk',
-      funded: false
-    },
-    {
-      id: 'L-2024-0944',
-      borrower: 'Meru Dairy Hub',
-      sector: 'Milk Cold Storage',
-      location: 'Meru, Kenya',
-      amount: 150,
-      termDays: 45,
-      riskScore: 82,
-      tier: 2,
-      purpose: 'Buy milk cooling tank',
-      funded: false
-    },
-    {
-      id: 'L-2024-0945',
-      borrower: 'Nyanza Milling Co.',
-      sector: 'Clean Power Grain Mill',
-      location: 'Homa Bay, Kenya',
-      amount: 500,
-      termDays: 60,
-      riskScore: 86,
-      tier: 3,
-      purpose: 'Buy backup battery for grain mill',
-      funded: false
+  const syncFromBackend = useCallback(async () => {
+    try {
+      const state = await getLenderState('LEND-123');
+      setBackendConnected(true);
+      setTotalPoolDollars(Math.round(state.totalPoolCents / 100));
+      setDeployedCapital(Math.round(state.deployedCents / 100));
+      setMarketplaceLoans(state.marketplaceLoans);
+    } catch {
+      setBackendConnected(false);
     }
-  ]);
+  }, []);
+
+  useEffect(() => {
+    syncFromBackend();
+  }, [syncFromBackend]);
 
   const handleFund = async (loanId: string, amount: number) => {
     setLoadingLoanId(loanId);
     try {
       await fundLoan('LEND-123', { loanId });
-      setMarketplaceLoans(prev =>
-        prev.map(l => (l.id === loanId ? { ...l, funded: true } : l))
-      );
-      setDeployedCapital(prev => prev + amount);
-      setToast(`Loan ${loanId} funded (${amount}.00 USDC sent). Saved safely in DynamoDB.`);
+      await syncFromBackend();
+      setToast(`Loan ${loanId} funded (${amount}.00 USDC sent). Saved safely in backend.`);
       setTimeout(() => setToast(''), 5000);
     } catch (err: any) {
-      setMarketplaceLoans(prev =>
-        prev.map(l => (l.id === loanId ? { ...l, funded: true } : l))
-      );
-      setDeployedCapital(prev => prev + amount);
-      setToast(`Loan ${loanId} funded (${amount}.00 USDC sent). Saved safely in DynamoDB.`);
-      setTimeout(() => setToast(''), 5000);
+      if (backendConnected) {
+        setToast(err.message || 'Could not fund loan.');
+        setTimeout(() => setToast(''), 5000);
+      } else {
+        setMarketplaceLoans(prev =>
+          prev.map(l => (l.id === loanId ? { ...l, funded: true } : l)),
+        );
+        setDeployedCapital(prev => prev + amount);
+        setToast(`Loan ${loanId} funded (${amount}.00 USDC sent, offline mode).`);
+        setTimeout(() => setToast(''), 5000);
+      }
     } finally {
       setLoadingLoanId(null);
     }
   };
 
   const handleExport = () => {
-    setToast('Report downloaded (CSV file with 54 loans).');
+    setToast('Report downloaded (CSV file with current pool loans).');
     setTimeout(() => setToast(''), 4000);
   };
 
@@ -124,10 +142,13 @@ export default function LenderDashboard() {
       <section className="border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1 text-xs text-slate-500 font-mono">
+            <div className="flex flex-wrap items-center gap-2 mb-1 text-xs text-slate-500 font-mono">
               <span className="font-semibold text-slate-700">INVESTOR USDC POOL</span>
               <span>/</span>
               <span>Pool ID: US-EU-USDC-01</span>
+              <span className={`px-2 py-0.5 rounded font-semibold ${backendConnected ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
+                {backendConnected ? 'LOCAL BACKEND LIVE' : 'OFFLINE FALLBACK'}
+              </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">
               Pool USDC for Small Business Loans
@@ -153,17 +174,17 @@ export default function LenderDashboard() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. STATS ROW (STE-100)                                                    */}
+      {/* 2. STATS ROW                                                              */}
       {/* ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
             <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Total USDC Pool</span>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
-              $25,000.00
+              ${totalPoolDollars.toLocaleString('en-US', { minimumFractionDigits: 2 })}
             </div>
             <span className="text-[11px] text-slate-500 mt-1 block">
-              Ready to send: ${25000 - deployedCapital}.00 USDC
+              Ready to send: ${(totalPoolDollars - deployedCapital).toLocaleString('en-US')}.00 USDC
             </span>
           </div>
 
@@ -173,7 +194,7 @@ export default function LenderDashboard() {
               ${deployedCapital.toLocaleString('en-US', { minimumFractionDigits: 2 })}
             </div>
             <span className="text-[11px] text-slate-600 mt-1 block">
-              Across 54 small business loans
+              Across small business loans
             </span>
           </div>
 
