@@ -23,6 +23,7 @@ export default function LoanApplicationWizard() {
         "[Zod Check] Verified all numbers match the required format",
         "[Math Engine] Calculated total score: 94/100 (Level 3)",
         "[Limit Rule] Confirmed $350.00 is within Level 3 limit",
+        "[USDC Bridge] Matched 350.00 USDC from US/EU low-rate pool (low transfer fee)",
         "[DynamoDB] Saved loan safely with all-or-nothing commit",
       ];
 
@@ -214,7 +215,7 @@ export default function LoanApplicationWizard() {
               </div>
 
               <div className="text-xs text-slate-600 bg-white p-3.5 rounded-lg border border-slate-200 leading-relaxed">
-                DynamoDB saved your loan. AWS Step Functions now tracks your payment dates.
+                The US/EU USDC pool approved your payout with low transfer fees. DynamoDB saved your loan, and AWS Step Functions tracks your payment dates.
               </div>
 
               <button

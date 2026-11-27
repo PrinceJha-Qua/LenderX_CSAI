@@ -74,7 +74,7 @@ export default function BorrowerDashboard() {
               Amina M. — Kibera Artisan Bakery
             </h1>
             <p className="text-slate-600 text-sm mt-1">
-              Sells bread, flour, and local foods in Nairobi, Kenya
+              Sells bread, flour, and local foods in Nairobi, Kenya. Funded by the US and Europe USDC pool.
             </p>
           </div>
 
@@ -323,7 +323,7 @@ export default function BorrowerDashboard() {
                   Ask for Business Money
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
-                  No property deposit needed. Approval uses your daily sales.
+                  Funded by global USDC pools with no property deposit and low fixed fees.
                 </p>
               </div>
 

@@ -50,10 +50,25 @@ export default function Manifesto() {
           </div>
         </section>
 
-        {/* Section 2 */}
+        {/* Section 1B: Cross-Border USDC Strategy */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs text-blue-600 font-bold">PART 2</span>
+            <span className="text-slate-300">/</span>
+            <h2 className="text-2xl font-bold text-slate-950">Why We Use Crypto and USDC Pools</h2>
+          </div>
+          <p className="text-sm md:text-base text-slate-700 leading-relaxed">
+            Loan interest rates vary widely across the world. Savers in low-interest regions like the US and Europe often earn small bank yields (1% to 4%). Meanwhile, small businesses in high-interest countries often pay 28% to 60%+ per year for working capital.
+          </p>
+          <p className="text-sm md:text-base text-slate-700 leading-relaxed">
+            Traditional bank wires cannot bridge this gap for small loans because wire fees cost up to 7% and take days. LenderX solves this by pooling digital dollars (USDC) from low-rate countries and moving funds across borders in seconds for pennies.
+          </p>
+        </section>
+
+        {/* Section 2 */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-blue-600 font-bold">PART 3</span>
             <span className="text-slate-300">/</span>
             <h2 className="text-2xl font-bold text-slate-950">The Math Score Formula</h2>
           </div>
@@ -78,7 +93,7 @@ export default function Manifesto() {
         {/* Section 3 */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-blue-600 font-bold">PART 3</span>
+            <span className="font-mono text-xs text-blue-600 font-bold">PART 4</span>
             <span className="text-slate-300">/</span>
             <h2 className="text-2xl font-bold text-slate-950">The 7 Loan Levels</h2>
           </div>
@@ -158,7 +173,7 @@ export default function Manifesto() {
         {/* Section 4 */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-blue-600 font-bold">PART 4</span>
+            <span className="font-mono text-xs text-blue-600 font-bold">PART 5</span>
             <span className="text-slate-300">/</span>
             <h2 className="text-2xl font-bold text-slate-950">Three Database Safety Rules</h2>
           </div>
@@ -196,7 +211,7 @@ export default function Manifesto() {
         {/* Section 5 */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-blue-600 font-bold">PART 5</span>
+            <span className="font-mono text-xs text-blue-600 font-bold">PART 6</span>
             <span className="text-slate-300">/</span>
             <h2 className="text-2xl font-bold text-slate-950">Risk Stress Testing Tool</h2>
           </div>

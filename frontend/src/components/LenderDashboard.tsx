@@ -91,14 +91,14 @@ export default function LenderDashboard() {
         prev.map(l => (l.id === loanId ? { ...l, funded: true } : l))
       );
       setDeployedCapital(prev => prev + amount);
-      setToast(`Loan ${loanId} funded ($${amount}.00 sent). Saved safely in DynamoDB.`);
+      setToast(`Loan ${loanId} funded (${amount}.00 USDC sent). Saved safely in DynamoDB.`);
       setTimeout(() => setToast(''), 5000);
     } catch (err: any) {
       setMarketplaceLoans(prev =>
         prev.map(l => (l.id === loanId ? { ...l, funded: true } : l))
       );
       setDeployedCapital(prev => prev + amount);
-      setToast(`Loan ${loanId} funded ($${amount}.00 sent). Saved safely in DynamoDB.`);
+      setToast(`Loan ${loanId} funded (${amount}.00 USDC sent). Saved safely in DynamoDB.`);
       setTimeout(() => setToast(''), 5000);
     } finally {
       setLoadingLoanId(null);
@@ -125,15 +125,15 @@ export default function LenderDashboard() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1 text-xs text-slate-500 font-mono">
-              <span className="font-semibold text-slate-700">INVESTOR ACCOUNT</span>
+              <span className="font-semibold text-slate-700">INVESTOR USDC POOL</span>
               <span>/</span>
-              <span>Pool ID: SYND-GLOBAL-01</span>
+              <span>Pool ID: US-EU-USDC-01</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">
-              Fund Small Business Loans
+              Pool USDC for Small Business Loans
             </h1>
             <p className="text-slate-600 text-sm mt-1">
-              Send money directly to checked small shops in growing markets
+              Pool USDC from low-interest countries like the US and Europe to fund checked shops in high-rate markets
             </p>
           </div>
 
@@ -158,17 +158,17 @@ export default function LenderDashboard() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Total Pool Money</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Total USDC Pool</span>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
               $25,000.00
             </div>
             <span className="text-[11px] text-slate-500 mt-1 block">
-              Money ready to fund: ${25000 - deployedCapital}.00
+              Ready to send: ${25000 - deployedCapital}.00 USDC
             </span>
           </div>
 
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Money Lent Out</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">USDC Lent Out</span>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-blue-600 mt-1">
               ${deployedCapital.toLocaleString('en-US', { minimumFractionDigits: 2 })}
             </div>
@@ -183,7 +183,7 @@ export default function LenderDashboard() {
               8.4%
             </div>
             <span className="text-[11px] text-emerald-700 mt-1 block font-medium">
-              Profit after backup reserve
+              Above 1% to 4% US/EU bank rates
             </span>
           </div>
 
@@ -193,7 +193,7 @@ export default function LenderDashboard() {
               $1,420.00
             </div>
             <span className="text-[11px] text-slate-500 mt-1 block">
-              Set aside to cover missed payments
+              USDC reserve for missed payments
             </span>
           </div>
         </div>
@@ -303,7 +303,7 @@ export default function LenderDashboard() {
 
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-600 leading-relaxed flex items-start justify-between gap-4">
               <div>
-                <strong>Safe Funding Rule:</strong> DynamoDB <code className="bg-slate-200 px-1 py-0.5 rounded font-mono text-[11px]">TransactWriteItems</code> locks each loan during payment. Two investors cannot fund the same loan by mistake.
+                <strong>Safe USDC Funding Rule:</strong> USDC moves pooled money across borders in seconds with low fees. DynamoDB <code className="bg-slate-200 px-1 py-0.5 rounded font-mono text-[11px]">TransactWriteItems</code> locks each loan so two investors cannot fund the same loan twice.
               </div>
               <span className="font-mono text-[11px] text-slate-500 whitespace-nowrap">Rule INV-S2 Passed</span>
             </div>
