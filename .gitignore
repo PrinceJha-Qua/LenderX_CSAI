@@ -37,6 +37,8 @@ junit.xml
 .env.local
 .env.*.local
 !.env.example
+.local-db.json
+backend/.local-db.json
 
 # ── AWS ──
 .aws-sam/
