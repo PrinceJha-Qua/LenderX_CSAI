@@ -5,25 +5,25 @@ import { createLoan } from '../services/api';
 export default function LoanApplicationWizard() {
   const [step, setStep] = useState(1);
   const [amount, setAmount] = useState('350');
-  const [purpose, setPurpose] = useState('Grain and Inventory Restocking');
+  const [purpose, setPurpose] = useState('Flour, grain, and shop stock');
   const [file, setFile] = useState<File | null>(null);
   const [aiLogs, setAiLogs] = useState<string[]>([]);
   const [score, setScore] = useState(0);
   const navigate = useNavigate();
 
-  // Simulated AI Underwriting process with live backend call
+  // Simulated Loan Review steps
   useEffect(() => {
     if (step === 3) {
       const logs = [
-        "[AWS API Gateway] POST /loans incoming payload",
-        "[AWS Lambda] Initializing Underwriting Agent",
-        "[S3] Buffering encrypted financial documents (7-day TTL)",
-        "[AWS Textract] Ingesting document OCR and table cells",
-        "[Amazon Bedrock] Extracting cash-flow velocity and revenue variance",
-        "[Zod Schema] Verified structured financial parameters",
-        "[Deterministic Engine] Math formulation calculated S_risk = 94/100 (Level 3)",
-        "[Credit Ladder] Verified request is within Tier 3 limit ($350.00)",
-        "[DynamoDB] Persisting atomic loan record via TransactWriteItems",
+        "[AWS API Gateway] Received loan request",
+        "[AWS Lambda] Started loan review program",
+        "[S3] Saved encrypted file (deletes after 7 days)",
+        "[AWS Textract] Read text and tables from file",
+        "[Amazon Bedrock] Pulled sales speed and cost numbers",
+        "[Zod Check] Verified all numbers match the required format",
+        "[Math Engine] Calculated total score: 94/100 (Level 3)",
+        "[Limit Rule] Confirmed $350.00 is within Level 3 limit",
+        "[DynamoDB] Saved loan safely with all-or-nothing commit",
       ];
 
       let i = 0;
@@ -34,13 +34,12 @@ export default function LoanApplicationWizard() {
         }
       }, 650);
 
-      // Call the real API with fallback
       createLoan("B-123", {
         amountCents: Math.round(parseFloat(amount) * 100),
         termDays: 60,
         purpose: purpose
       }).then(() => {
-        setAiLogs(prev => [...prev, "[SUCCESS] Loan record committed to DynamoDB single table."]);
+        setAiLogs(prev => [...prev, "[SUCCESS] Saved loan record in DynamoDB."]);
         setTimeout(() => {
           setStep(4);
           let currScore = 0;
@@ -53,10 +52,10 @@ export default function LoanApplicationWizard() {
       }).catch(err => {
         setAiLogs(prev => [
           ...prev,
-          `[Notice] API standby (${err.message}) — running client-side deterministic verification pipeline...`,
-          "[Deterministic Risk Engine] Math formulation calculated S_risk = 94/100 (Tier 3)",
-          "[Invariant Check] Loan amount within Level 3 limit ($350.00). Active loans: 0. PASSED.",
-          "[SUCCESS] Autonomous Underwriting Complete. Verified state committed.",
+          `[Notice] Offline mode (${err.message}) — running local score check...`,
+          "[Math Engine] Calculated total score: 94/100 (Level 3)",
+          "[Rule Check] Amount is within Level 3 limit ($350.00). Active loans: 0. PASSED.",
+          "[SUCCESS] Loan review complete. Account state saved.",
         ]);
         setTimeout(() => {
           setStep(4);
@@ -83,31 +82,31 @@ export default function LoanApplicationWizard() {
           onClick={() => navigate('/borrower')}
           className="text-slate-600 hover:text-slate-950 transition flex items-center gap-2 mb-8 w-fit text-xs font-semibold uppercase tracking-wider"
         >
-          Return to Dashboard
+          Back to Business Page
         </button>
 
         <div className="mb-8">
           <div className="text-xs font-mono font-semibold text-blue-600 mb-2">
-            UNDERWRITING WORKBENCH
+            LOAN REVIEW DEMO
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight leading-tight">
-            Document-Led Micro-Credit Assessment
+            Test the Automatic Loan Check
           </h1>
           <p className="text-slate-600 text-sm leading-relaxed mt-2 max-w-lg">
-            Upload informal ledger records, mobile money statements, or supplier invoices. Our pipeline extracts features and applies deterministic mathematical scoring.
+            Upload a sales statement or supplier receipt. Watch the system read the file and calculate your score.
           </p>
         </div>
 
         {/* Step Progress */}
         <div className="flex items-center gap-2 mb-8 text-xs font-medium">
           <div className={`px-3 py-1.5 rounded-lg ${step === 1 ? 'bg-blue-600 text-white font-semibold' : 'bg-slate-100 text-slate-700'}`}>
-            1. Terms
+            1. Loan Amount
           </div>
           <div className={`px-3 py-1.5 rounded-lg ${step === 2 ? 'bg-blue-600 text-white font-semibold' : 'bg-slate-100 text-slate-700'}`}>
-            2. Documents
+            2. Upload File
           </div>
           <div className={`px-3 py-1.5 rounded-lg ${step >= 3 ? 'bg-blue-600 text-white font-semibold' : 'bg-slate-100 text-slate-700'}`}>
-            3. Decision
+            3. Score Check
           </div>
         </div>
 
@@ -117,7 +116,7 @@ export default function LoanApplicationWizard() {
             <div className="space-y-5 bg-slate-50/60 p-6 sm:p-7 rounded-xl border border-slate-200">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-                  Requested Capital (USD)
+                  How Much Money Do You Need? (USD)
                 </label>
                 <div className="relative">
                   <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-medium">$</span>
@@ -128,12 +127,12 @@ export default function LoanApplicationWizard() {
                     className="w-full bg-white border border-slate-300 rounded-lg py-2.5 pl-8 pr-4 text-slate-900 font-mono text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition"
                   />
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1 font-mono">Tier 3 maximum limit: $350.00</p>
+                <p className="text-[11px] text-slate-500 mt-1 font-mono">Level 3 limit: $350.00</p>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-                  Business Purpose
+                  What Will You Use the Money For?
                 </label>
                 <input
                   type="text"
@@ -147,7 +146,7 @@ export default function LoanApplicationWizard() {
                 onClick={() => setStep(2)}
                 className="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 rounded-lg transition shadow-sm mt-2 text-sm"
               >
-                Continue to Document Upload
+                Next: Upload Documents
               </button>
             </div>
           )}
@@ -169,9 +168,9 @@ export default function LoanApplicationWizard() {
                     </svg>
                   </div>
                   <span className="text-sm font-semibold text-slate-900 mb-1">
-                    {file ? file.name : "Select Mobile Money or Ledger Export"}
+                    {file ? file.name : "Click to Pick a Sales Statement or Receipt"}
                   </span>
-                  <span className="text-xs text-slate-500">Supports PDF, JPG, and CSV extracts from M-Pesa statements.</span>
+                  <span className="text-xs text-slate-500">Works with PDF, JPG, or CSV files (like M-Pesa exports).</span>
                 </label>
               </div>
 
@@ -186,7 +185,7 @@ export default function LoanApplicationWizard() {
                   onClick={() => setStep(3)}
                   className="w-2/3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white py-2.5 rounded-lg text-xs font-semibold transition shadow-sm"
                 >
-                  Run Underwriting Pipeline
+                  Start Score Check
                 </button>
               </div>
             </div>
@@ -197,52 +196,52 @@ export default function LoanApplicationWizard() {
             <div className="space-y-6 bg-slate-50/60 p-6 sm:p-7 rounded-xl border border-slate-200">
               <div className="border-b border-slate-200 pb-4">
                 <div className="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded mb-2">
-                  ASSESSMENT COMPLETE
+                  CHECK COMPLETE
                 </div>
-                <h3 className="text-2xl font-bold text-slate-950">Loan Approved and Scheduled</h3>
-                <p className="text-xs text-slate-600 mt-1">Single active loan invariant satisfied. Level 3 limit applied.</p>
+                <h3 className="text-2xl font-bold text-slate-950">Loan Approved</h3>
+                <p className="text-xs text-slate-600 mt-1">Safety rules passed. Level 3 limit applied.</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white p-4 rounded-xl border border-slate-200">
-                  <span className="text-xs text-slate-500 uppercase font-semibold">Approved Facility</span>
+                  <span className="text-xs text-slate-500 uppercase font-semibold">Approved Amount</span>
                   <p className="text-2xl font-bold font-mono text-slate-950 mt-1">${amount}.00</p>
                 </div>
                 <div className="bg-white p-4 rounded-xl border border-slate-200">
-                  <span className="text-xs text-slate-500 uppercase font-semibold">Risk Score</span>
+                  <span className="text-xs text-slate-500 uppercase font-semibold">Score</span>
                   <p className="text-2xl font-bold font-mono text-blue-600 mt-1">{score} / 100</p>
                 </div>
               </div>
 
               <div className="text-xs text-slate-600 bg-white p-3.5 rounded-lg border border-slate-200 leading-relaxed">
-                Disbursement staged for atomic execution in Amazon DynamoDB. Surveillance timer initialized via AWS Step Functions.
+                DynamoDB saved your loan. AWS Step Functions now tracks your payment dates.
               </div>
 
               <button
                 onClick={() => navigate('/borrower')}
                 className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-lg transition shadow-sm text-sm"
               >
-                Return to Borrower Dashboard
+                Go to Business Page
               </button>
             </div>
           )}
         </div>
       </div>
 
-      {/* Right Panel: Technical Pipeline Trace */}
+      {/* Right Panel: Live System Steps */}
       <div className="w-full lg:w-1/2 bg-slate-950 text-slate-200 flex flex-col p-6 sm:p-10 border-t lg:border-t-0 lg:border-l border-slate-800 font-mono">
         <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-800 text-xs">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span className="text-slate-300 font-semibold tracking-wide">ARCHITECTURE EXECUTION TRACE</span>
+            <span className="text-slate-300 font-semibold tracking-wide">LIVE SYSTEM STEPS</span>
           </div>
-          <span className="text-slate-500 text-[11px]">AWS SERVERLESS / BEDROCK</span>
+          <span className="text-slate-500 text-[11px]">AWS CLOUD PIPELINE</span>
         </div>
 
         <div className="flex-1 bg-slate-900/90 rounded-lg p-5 text-xs overflow-y-auto space-y-3 border border-slate-800 min-h-[300px]">
           {step < 3 && (
             <div className="text-slate-500 h-full flex items-center justify-center text-center">
-              Awaiting submission payload to trigger AWS Textract and Bedrock telemetry...
+              Submit the form on the left to watch AWS Textract and Bedrock process your file.
             </div>
           )}
 
@@ -250,12 +249,12 @@ export default function LoanApplicationWizard() {
             <>
               {step === 3 && (
                 <div className="text-amber-400 font-medium">
-                  Executing feature extraction and mathematical risk checks...
+                  Reading file and running score math...
                 </div>
               )}
               {aiLogs.map((log, idx) => {
                 const isSuccess = log.includes("[SUCCESS]") || log.includes("DynamoDB");
-                const isEngine = log.includes("[Deterministic");
+                const isEngine = log.includes("[Math");
                 return (
                   <div
                     key={idx}

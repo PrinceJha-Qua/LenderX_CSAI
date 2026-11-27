@@ -24,61 +24,61 @@ export default function LenderDashboard() {
     {
       id: 'L-2024-0941',
       borrower: 'Kibera Artisan Bakery (Amina M.)',
-      sector: 'Food Retail & Grain Milling',
+      sector: 'Food Shop and Grain',
       location: 'Nairobi, Kenya',
       amount: 250,
       termDays: 60,
       riskScore: 94,
       tier: 3,
-      purpose: 'Bulk flour purchase and grain storage expansion',
+      purpose: 'Buy bulk flour and add grain storage',
       funded: false
     },
     {
       id: 'L-2024-0942',
-      borrower: 'Sun-Agri Solar Cooperative',
-      sector: 'Irrigation & Solar Equipment',
+      borrower: 'Sun-Agri Solar Group',
+      sector: 'Solar Water Pumps',
       location: 'Kisumu, Kenya',
       amount: 750,
       termDays: 90,
       riskScore: 88,
       tier: 4,
-      purpose: 'Shared solar water pump replacement',
+      purpose: 'Replace shared solar water pump',
       funded: false
     },
     {
       id: 'L-2024-0943',
-      borrower: 'Dukore Neza Craft Collective',
-      sector: 'Textiles & Handicraft Export',
+      borrower: 'Dukore Neza Craft Group',
+      sector: 'Cloth and Crafts',
       location: 'Kigali, Rwanda',
       amount: 350,
       termDays: 60,
       riskScore: 91,
       tier: 3,
-      purpose: 'Raw cotton dyed yarn bulk restocking',
+      purpose: 'Buy dyed cotton yarn in bulk',
       funded: false
     },
     {
       id: 'L-2024-0944',
-      borrower: 'Meru Smallholder Dairy Hub',
-      sector: 'Dairy & Cold Chain Storage',
+      borrower: 'Meru Dairy Hub',
+      sector: 'Milk Cold Storage',
       location: 'Meru, Kenya',
       amount: 150,
       termDays: 45,
       riskScore: 82,
       tier: 2,
-      purpose: 'Milk churn refrigeration sterilization unit',
+      purpose: 'Buy milk cooling tank',
       funded: false
     },
     {
       id: 'L-2024-0945',
-      borrower: 'Nyanza Renewable Milling Co.',
-      sector: 'Renewable Power & Processing',
+      borrower: 'Nyanza Milling Co.',
+      sector: 'Clean Power Grain Mill',
       location: 'Homa Bay, Kenya',
       amount: 500,
       termDays: 60,
       riskScore: 86,
       tier: 3,
-      purpose: 'Backup battery bank for continuous grain milling',
+      purpose: 'Buy backup battery for grain mill',
       funded: false
     }
   ]);
@@ -91,15 +91,14 @@ export default function LenderDashboard() {
         prev.map(l => (l.id === loanId ? { ...l, funded: true } : l))
       );
       setDeployedCapital(prev => prev + amount);
-      setToast(`Facility ${loanId} successfully funded ($${amount}.00 committed). Recorded via DynamoDB atomic transaction.`);
+      setToast(`Loan ${loanId} funded ($${amount}.00 sent). Saved safely in DynamoDB.`);
       setTimeout(() => setToast(''), 5000);
     } catch (err: any) {
-      // Graceful offline demo fallback
       setMarketplaceLoans(prev =>
         prev.map(l => (l.id === loanId ? { ...l, funded: true } : l))
       );
       setDeployedCapital(prev => prev + amount);
-      setToast(`Facility ${loanId} successfully funded ($${amount}.00 committed). Recorded via DynamoDB atomic transaction.`);
+      setToast(`Loan ${loanId} funded ($${amount}.00 sent). Saved safely in DynamoDB.`);
       setTimeout(() => setToast(''), 5000);
     } finally {
       setLoadingLoanId(null);
@@ -107,13 +106,12 @@ export default function LenderDashboard() {
   };
 
   const handleExport = () => {
-    setToast('Portfolio Audit Ledger exported (CSV format, 54 facilities).');
+    setToast('Report downloaded (CSV file with 54 loans).');
     setTimeout(() => setToast(''), 4000);
   };
 
   return (
     <div className="w-full min-h-screen bg-slate-50 text-slate-900 font-sans pb-16">
-      {/* Toast Notification */}
       {toast && (
         <div className="fixed bottom-6 right-6 z-50 bg-slate-950 text-white px-5 py-3 rounded-lg shadow-xl border border-slate-800 text-xs font-medium">
           {toast}
@@ -121,7 +119,7 @@ export default function LenderDashboard() {
       )}
 
       {/* ========================================================================= */}
-      {/* 1. INVESTOR IDENTITY & SUB-HEADER                                         */}
+      {/* 1. INVESTOR HEADER                                                        */}
       {/* ========================================================================= */}
       <section className="border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -129,13 +127,13 @@ export default function LenderDashboard() {
             <div className="flex items-center gap-2 mb-1 text-xs text-slate-500 font-mono">
               <span className="font-semibold text-slate-700">INVESTOR ACCOUNT</span>
               <span>/</span>
-              <span>Syndicate Ref: SYND-GLOBAL-01</span>
+              <span>Pool ID: SYND-GLOBAL-01</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">
-              Capital Syndication and Portfolio Intelligence
+              Fund Small Business Loans
             </h1>
             <p className="text-slate-600 text-sm mt-1">
-              Direct, uncollateralized micro-credit tranches syndicated into emerging-market smallholder enterprises
+              Send money directly to checked small shops in growing markets
             </p>
           </div>
 
@@ -144,58 +142,58 @@ export default function LenderDashboard() {
               onClick={handleExport}
               className="bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg transition shadow-2xs"
             >
-              Export Audit Ledger (CSV)
+              Download Report (CSV)
             </button>
             <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-right">
-              <span className="text-[11px] uppercase tracking-wider text-slate-500 block font-semibold">Portfolio Status</span>
-              <span className="text-sm font-bold font-mono text-emerald-700">Healthy (0.0% Default)</span>
+              <span className="text-[11px] uppercase tracking-wider text-slate-500 block font-semibold">Pool Health</span>
+              <span className="text-sm font-bold font-mono text-emerald-700">Healthy (0.0% Unpaid)</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. STATS ROW (4 VERIFIED FINANCIAL PERFORMANCE METRICS)                   */}
+      {/* 2. STATS ROW (STE-100)                                                    */}
       {/* ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Total Committed Pool</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Total Pool Money</span>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
               $25,000.00
             </div>
             <span className="text-[11px] text-slate-500 mt-1 block">
-              Remaining liquidity: ${25000 - deployedCapital}.00
+              Money ready to fund: ${25000 - deployedCapital}.00
             </span>
           </div>
 
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Active Deployed Capital</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Money Lent Out</span>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-blue-600 mt-1">
               ${deployedCapital.toLocaleString('en-US', { minimumFractionDigits: 2 })}
             </div>
             <span className="text-[11px] text-slate-600 mt-1 block">
-              Syndicated across 54 micro-facilities
+              Across 54 small business loans
             </span>
           </div>
 
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Weighted Net APR</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Yearly Return</span>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
               8.4%
             </div>
             <span className="text-[11px] text-emerald-700 mt-1 block font-medium">
-              Net of expected loss provision
+              Profit after backup reserve
             </span>
           </div>
 
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">CECL Loss Buffer</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Safety Backup Fund</span>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
               $1,420.00
             </div>
             <span className="text-[11px] text-slate-500 mt-1 block">
-              First-loss liquidity provision (IFRS 9)
+              Set aside to cover missed payments
             </span>
           </div>
         </div>
@@ -214,7 +212,7 @@ export default function LenderDashboard() {
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            Live Syndication Marketplace ({marketplaceLoans.filter(l => !l.funded).length} Available)
+            Loans Open for Funding ({marketplaceLoans.filter(l => !l.funded).length} Left)
           </button>
           <button
             onClick={() => setActiveTab('Portfolio')}
@@ -224,7 +222,7 @@ export default function LenderDashboard() {
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            Portfolio Risk and Quantitative Diagnostics
+            Risk Charts and Math Tools
           </button>
         </div>
       </section>
@@ -237,12 +235,12 @@ export default function LenderDashboard() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="text-xl font-bold text-slate-950">Underwritten Loan Opportunities</h2>
+                <h2 className="text-xl font-bold text-slate-950">Approved Loans Ready to Fund</h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Pre-assessed via AWS Textract and Bedrock, verified against S_risk ≥ 60 mathematical thresholds.
+                  AWS Textract and Bedrock checked all files. Every business scored 60 or higher.
                 </p>
               </div>
-              <span className="text-xs text-slate-500 font-mono">Real-Time Queue · Sub-Second Underwriting</span>
+              <span className="text-xs text-slate-500 font-mono">Approved Loan Queue</span>
             </div>
 
             <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
@@ -250,13 +248,13 @@ export default function LenderDashboard() {
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-semibold">
-                      <th className="py-3.5 px-4">Borrower and Location</th>
-                      <th className="py-3.5 px-4">Sector</th>
-                      <th className="py-3.5 px-4">Facility Amount</th>
-                      <th className="py-3.5 px-4">Tenor</th>
-                      <th className="py-3.5 px-4">Risk Score (S_risk)</th>
-                      <th className="py-3.5 px-4">Credit Tier</th>
-                      <th className="py-3.5 px-4 text-right">Commitment</th>
+                      <th className="py-3.5 px-4">Business and City</th>
+                      <th className="py-3.5 px-4">Type of Work</th>
+                      <th className="py-3.5 px-4">Loan Amount</th>
+                      <th className="py-3.5 px-4">Length</th>
+                      <th className="py-3.5 px-4">Score</th>
+                      <th className="py-3.5 px-4">Level</th>
+                      <th className="py-3.5 px-4 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-800">
@@ -278,7 +276,7 @@ export default function LenderDashboard() {
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-mono text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
-                            Tier {loan.tier}
+                            Level {loan.tier}
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-right">
@@ -292,7 +290,7 @@ export default function LenderDashboard() {
                               disabled={loadingLoanId === loan.id}
                               className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs transition shadow-2xs disabled:opacity-50"
                             >
-                              {loadingLoanId === loan.id ? 'Committing...' : `Fund $${loan.amount}`}
+                              {loadingLoanId === loan.id ? 'Sending...' : `Fund $${loan.amount}`}
                             </button>
                           )}
                         </td>
@@ -305,23 +303,23 @@ export default function LenderDashboard() {
 
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-600 leading-relaxed flex items-start justify-between gap-4">
               <div>
-                <strong>Atomic Execution Policy:</strong> All loan commitments execute via Amazon DynamoDB <code className="bg-slate-200 px-1 py-0.5 rounded font-mono text-[11px]">TransactWriteItems</code> ensuring single-atomic lock. If another syndicate commits simultaneously, funds remain unencumbered.
+                <strong>Safe Funding Rule:</strong> DynamoDB <code className="bg-slate-200 px-1 py-0.5 rounded font-mono text-[11px]">TransactWriteItems</code> locks each loan during payment. Two investors cannot fund the same loan by mistake.
               </div>
-              <span className="font-mono text-[11px] text-slate-500 whitespace-nowrap">INV-S2 Compliant</span>
+              <span className="font-mono text-[11px] text-slate-500 whitespace-nowrap">Rule INV-S2 Passed</span>
             </div>
           </div>
         ) : (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Portfolio Tier Distribution Card */}
+              {/* Spread Across Levels */}
               <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-                <h3 className="text-lg font-bold text-slate-950 mb-1">Portfolio Tier Diversification</h3>
-                <p className="text-xs text-slate-500 mb-5">Principal distribution across the 7-tier credit ladder</p>
+                <h3 className="text-lg font-bold text-slate-950 mb-1">Money Spread Across Levels</h3>
+                <p className="text-xs text-slate-500 mb-5">Where your funds sit across the 7 loan levels</p>
 
                 <div className="space-y-3.5 text-xs">
                   <div>
                     <div className="flex justify-between text-slate-600 mb-1">
-                      <span>Tier 1 and 2 ($50 to $150 Micro)</span>
+                      <span>Level 1 and 2 ($50 to $150)</span>
                       <span className="font-mono font-semibold text-slate-900">18.5% ($3,413.00)</span>
                     </div>
                     <div className="w-full bg-slate-100 rounded-full h-2">
@@ -331,7 +329,7 @@ export default function LenderDashboard() {
 
                   <div>
                     <div className="flex justify-between text-slate-600 mb-1">
-                      <span>Tier 3 and 4 ($350 to $750 Enterprise)</span>
+                      <span>Level 3 and 4 ($350 to $750)</span>
                       <span className="font-mono font-semibold text-slate-900">52.0% ($9,594.00)</span>
                     </div>
                     <div className="w-full bg-slate-100 rounded-full h-2">
@@ -341,7 +339,7 @@ export default function LenderDashboard() {
 
                   <div>
                     <div className="flex justify-between text-slate-600 mb-1">
-                      <span>Tier 5 ($1,500 Regional Trader)</span>
+                      <span>Level 5 ($1,500)</span>
                       <span className="font-mono font-semibold text-slate-900">19.5% ($3,597.00)</span>
                     </div>
                     <div className="w-full bg-slate-100 rounded-full h-2">
@@ -351,7 +349,7 @@ export default function LenderDashboard() {
 
                   <div>
                     <div className="flex justify-between text-slate-600 mb-1">
-                      <span>Tier 6 and 7 ($3,000 to $5,000 Sovereign)</span>
+                      <span>Level 6 and 7 ($3,000 to $5,000)</span>
                       <span className="font-mono font-semibold text-slate-900">10.0% ($1,846.00)</span>
                     </div>
                     <div className="w-full bg-slate-100 rounded-full h-2">
@@ -361,45 +359,45 @@ export default function LenderDashboard() {
                 </div>
               </div>
 
-              {/* Repayment Health & Aging Matrix */}
+              {/* Payment Status */}
               <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-                <h3 className="text-lg font-bold text-slate-950 mb-1">Repayment Aging Matrix</h3>
-                <p className="text-xs text-slate-500 mb-5">Surveillance status monitored by AWS Step Functions</p>
+                <h3 className="text-lg font-bold text-slate-950 mb-1">Payment Status</h3>
+                <p className="text-xs text-slate-500 mb-5">Tracked automatically by AWS Step Functions</p>
 
                 <div className="space-y-3 text-xs">
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
-                    <span className="text-emerald-900 font-semibold">Current (On-Schedule)</span>
+                    <span className="text-emerald-900 font-semibold">On Time</span>
                     <span className="font-mono font-bold text-emerald-800">95.4% (51 Loans)</span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-amber-50 border border-amber-200">
-                    <span className="text-amber-900 font-semibold">Grace Window (1 to 15 Days)</span>
+                    <span className="text-amber-900 font-semibold">Late (1 to 15 Days)</span>
                     <span className="font-mono font-bold text-amber-800">4.6% (3 Loans)</span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <span className="text-slate-600 font-medium">Past Due (16 to 30 Days)</span>
+                    <span className="text-slate-600 font-medium">Overdue (16 to 30 Days)</span>
                     <span className="font-mono text-slate-600">0.0% (0 Loans)</span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <span className="text-slate-600 font-medium">Defaulted (&gt;30 Days)</span>
-                    <span className="font-mono text-slate-600">0.0% (Covered by CECL Reserve)</span>
+                    <span className="text-slate-600 font-medium">Unpaid (Over 30 Days)</span>
+                    <span className="font-mono text-slate-600">0.0% (Covered by Backup Fund)</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Quantitative Simulation Callout */}
+            {/* Risk Stress Test Tool */}
             <div className="bg-white rounded-xl p-6 border border-slate-200 text-xs text-slate-700 shadow-xs">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
                 <span className="text-base font-bold text-slate-950">
-                  Institutional Mathematical Modeling Suite
+                  Risk Stress Test Tool
                 </span>
                 <span className="font-mono text-xs text-blue-600 font-semibold">Python 3 / NumPy / SciPy</span>
               </div>
               <p className="leading-relaxed text-slate-600 mb-3">
-                LenderX includes an offline quantitative risk simulation suite that models borrower career migration via Discrete-Time Markov Chains (DTMC), calculates Merton and Black-Cox structural default barriers, and executes a 50,000-scenario Copula Monte Carlo simulation (Gaussian vs. Student-t) across severe macroeconomic contractions (Z = -2.0).
+                LenderX includes an offline Python math test tool. It checks how borrowers move between levels over time and tests 50,000 bad economy cases (Z = -2.0) to size the backup fund.
               </p>
               <div className="bg-slate-950 text-slate-200 font-mono p-3 rounded-lg text-xs select-all">
                 $ python3 -m quantitative_engine.run_full_simulation

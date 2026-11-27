@@ -10,11 +10,11 @@ function GlobalNavbar() {
   const location = useLocation();
 
   const navLinks = [
-    { to: '/', label: 'Platform' },
+    { to: '/', label: 'Home' },
     { to: '/#how-it-works', label: 'How It Works', isAnchor: true },
-    { to: '/borrower', label: 'Borrower Portal' },
-    { to: '/lender', label: 'Investor Marketplace' },
-    { to: '/manifesto', label: 'API & Specs' },
+    { to: '/borrower', label: 'For Businesses' },
+    { to: '/lender', label: 'For Investors' },
+    { to: '/manifesto', label: 'Technical Guide' },
   ];
 
   return (
@@ -69,13 +69,13 @@ function GlobalNavbar() {
             href="mailto:contact@lenderx.org"
             className="hidden sm:inline-flex text-xs font-medium text-slate-700 hover:text-slate-950 px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors"
           >
-            Contact
+            Contact Us
           </a>
           <Link
             to="/wizard"
             className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-all"
           >
-            Run Underwriting Demo
+            Try Loan Demo
           </Link>
         </div>
       </div>
