@@ -1,0 +1,9 @@
+Dockerfile*
+docker-compose.yml
+quantitative_engine/
+infra/
+backend/
+tests/
+test-results/
+docs/
+.local-db.json

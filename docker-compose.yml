@@ -23,6 +23,7 @@ services:
   app:
     build:
       context: .
+      dockerfile: Dockerfile.dev
       target: dev
     container_name: lenderx-dev
     volumes:
