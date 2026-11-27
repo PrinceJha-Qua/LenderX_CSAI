@@ -1,47 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #F9F6F0;
-  --color-paper-light: #FDFCF9;
-  --color-paper-muted: #F3EFE6;
-  --color-paper-border: #E8E2D5;
+  --color-brand-primary: #2563eb;
+  --color-brand-primary-hover: #1d4ed8;
+  --color-brand-dark: #0f172a;
+  --color-brand-navy: #0a192f;
   
-  --color-terracotta: #96371A;
-  --color-terracotta-hover: #7E2C13;
-  --color-terracotta-light: #FBF0EB;
-  
-  --color-ink: #1C1917;
-  --color-ink-muted: #57534E;
-  --color-ink-subtle: #78716C;
-
-  --font-serif: "Lora", "Newsreader", Georgia, serif;
-  --font-serif-hero: "Lora", "Newsreader", Georgia, serif;
-  --font-editorial: "Lora", "Newsreader", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-body {
+html, body {
   font-family: var(--font-sans);
-  background-color: #F9F6F0;
-  color: #1C1917;
-  letter-spacing: -0.01em;
+  background-color: #f8fafc;
+  color: #0f172a;
+  letter-spacing: -0.012em;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-serif {
-  font-family: var(--font-serif);
+button, input, select, textarea {
+  font-family: inherit;
 }
 
-.font-serif-hero {
-  font-family: var(--font-serif-hero);
-  letter-spacing: -0.015em;
-}
-
-.font-editorial {
-  font-family: var(--font-editorial);
-}
-
-.font-editorial-italic {
-  font-family: var(--font-editorial);
-  font-style: italic;
+code, pre, .font-mono {
+  font-family: var(--font-mono);
 }

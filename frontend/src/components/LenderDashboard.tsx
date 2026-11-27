@@ -30,7 +30,7 @@ export default function LenderDashboard() {
       termDays: 60,
       riskScore: 94,
       tier: 3,
-      purpose: 'Bulk flour purchase & grain storage expansion',
+      purpose: 'Bulk flour purchase and grain storage expansion',
       funded: false
     },
     {
@@ -112,10 +112,10 @@ export default function LenderDashboard() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#F9F6F0] text-stone-900 font-sans pb-16">
+    <div className="w-full min-h-screen bg-slate-50 text-slate-900 font-sans pb-16">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#1C1917] text-white px-5 py-3 rounded-lg shadow-xl border border-stone-700 animate-in slide-in-from-bottom-4 text-xs font-medium">
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-950 text-white px-5 py-3 rounded-lg shadow-xl border border-slate-800 text-xs font-medium">
           {toast}
         </div>
       )}
@@ -123,32 +123,32 @@ export default function LenderDashboard() {
       {/* ========================================================================= */}
       {/* 1. INVESTOR IDENTITY & SUB-HEADER                                         */}
       {/* ========================================================================= */}
-      <section className="border-b border-[#E8E2D5] bg-[#FDFCF9] px-4 sm:px-6 lg:px-8 py-8">
+      <section className="border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="font-serif italic text-stone-600 text-sm">Investor Account</span>
-              <span className="text-stone-300">·</span>
-              <span className="text-xs font-mono text-stone-500">Syndicate Ref: SYND-GLOBAL-01</span>
+            <div className="flex items-center gap-2 mb-1 text-xs text-slate-500 font-mono">
+              <span className="font-semibold text-slate-700">INVESTOR ACCOUNT</span>
+              <span>/</span>
+              <span>Syndicate Ref: SYND-GLOBAL-01</span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 font-normal">
-              Capital Syndication &amp; Portfolio Intelligence
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight">
+              Capital Syndication and Portfolio Intelligence
             </h1>
-            <p className="text-stone-600 text-sm mt-1">
-              Direct, uncollateralized micro-credit tranches syndicated into emerging-market smallholder enterprises.
+            <p className="text-slate-600 text-sm mt-1">
+              Direct, uncollateralized micro-credit tranches syndicated into emerging-market smallholder enterprises
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={handleExport}
-              className="bg-white border border-stone-300 hover:bg-stone-50 text-stone-800 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-md transition shadow-2xs"
+              className="bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg transition shadow-2xs"
             >
               Export Audit Ledger (CSV)
             </button>
-            <div className="bg-[#FBF0EB] border border-[#F3DCD5] rounded-md px-4 py-2 text-right">
-              <span className="text-[11px] uppercase tracking-wider text-stone-500 block font-medium">Portfolio Status</span>
-              <span className="font-serif text-lg font-medium text-[#96371A]">Healthy (0.0% Default)</span>
+            <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-right">
+              <span className="text-[11px] uppercase tracking-wider text-slate-500 block font-semibold">Portfolio Status</span>
+              <span className="text-sm font-bold font-mono text-emerald-700">Healthy (0.0% Default)</span>
             </div>
           </div>
         </div>
@@ -159,29 +159,29 @@ export default function LenderDashboard() {
       {/* ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-          <div className="bg-white p-5 rounded-lg border border-stone-200/90 shadow-2xs">
-            <span className="text-xs text-stone-500 uppercase tracking-wider font-medium block">Total Committed Pool</span>
-            <div className="font-serif text-2xl sm:text-3xl text-stone-900 font-medium mt-1">
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Total Committed Pool</span>
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
               $25,000.00
             </div>
-            <span className="text-[11px] text-stone-500 mt-1 block">
+            <span className="text-[11px] text-slate-500 mt-1 block">
               Remaining liquidity: ${25000 - deployedCapital}.00
             </span>
           </div>
 
-          <div className="bg-white p-5 rounded-lg border border-stone-200/90 shadow-2xs">
-            <span className="text-xs text-stone-500 uppercase tracking-wider font-medium block">Active Deployed Capital</span>
-            <div className="font-serif text-2xl sm:text-3xl text-[#96371A] font-medium mt-1">
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Active Deployed Capital</span>
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-blue-600 mt-1">
               ${deployedCapital.toLocaleString('en-US', { minimumFractionDigits: 2 })}
             </div>
-            <span className="text-[11px] text-stone-600 mt-1 block">
+            <span className="text-[11px] text-slate-600 mt-1 block">
               Syndicated across 54 micro-facilities
             </span>
           </div>
 
-          <div className="bg-white p-5 rounded-lg border border-stone-200/90 shadow-2xs">
-            <span className="text-xs text-stone-500 uppercase tracking-wider font-medium block">Weighted Net APR</span>
-            <div className="font-serif text-2xl sm:text-3xl text-stone-900 font-medium mt-1">
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Weighted Net APR</span>
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
               8.4%
             </div>
             <span className="text-[11px] text-emerald-700 mt-1 block font-medium">
@@ -189,12 +189,12 @@ export default function LenderDashboard() {
             </span>
           </div>
 
-          <div className="bg-white p-5 rounded-lg border border-stone-200/90 shadow-2xs">
-            <span className="text-xs text-stone-500 uppercase tracking-wider font-medium block">CECL Loss Buffer</span>
-            <div className="font-serif text-2xl sm:text-3xl text-stone-900 font-medium mt-1">
+          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+            <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold block">CECL Loss Buffer</span>
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-950 mt-1">
               $1,420.00
             </div>
-            <span className="text-[11px] text-stone-500 mt-1 block">
+            <span className="text-[11px] text-slate-500 mt-1 block">
               First-loss liquidity provision (IFRS 9)
             </span>
           </div>
@@ -205,26 +205,26 @@ export default function LenderDashboard() {
       {/* 3. NAVIGATION TABS                                                        */}
       {/* ========================================================================= */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="border-b border-stone-200 flex items-center gap-6 text-sm">
+        <div className="border-b border-slate-200 flex items-center gap-6 text-sm">
           <button
             onClick={() => setActiveTab('Marketplace')}
-            className={`pb-3 font-medium transition cursor-pointer ${
+            className={`pb-3 font-semibold transition cursor-pointer ${
               activeTab === 'Marketplace'
-                ? 'text-stone-900 border-b-2 border-[#96371A]'
-                : 'text-stone-500 hover:text-stone-800'
+                ? 'text-blue-600 border-b-2 border-blue-600'
+                : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             Live Syndication Marketplace ({marketplaceLoans.filter(l => !l.funded).length} Available)
           </button>
           <button
             onClick={() => setActiveTab('Portfolio')}
-            className={`pb-3 font-medium transition cursor-pointer ${
+            className={`pb-3 font-semibold transition cursor-pointer ${
               activeTab === 'Portfolio'
-                ? 'text-stone-900 border-b-2 border-[#96371A]'
-                : 'text-stone-500 hover:text-stone-800'
+                ? 'text-blue-600 border-b-2 border-blue-600'
+                : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            Portfolio Risk &amp; Quantitative Diagnostics
+            Portfolio Risk and Quantitative Diagnostics
           </button>
         </div>
       </section>
@@ -235,22 +235,22 @@ export default function LenderDashboard() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {activeTab === 'Marketplace' ? (
           <div className="space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="font-serif text-2xl text-stone-900 font-medium">Underwritten Loan Opportunities</h2>
-                <p className="text-xs text-stone-600 mt-0.5">
-                  Pre-assessed via AWS Textract &amp; Bedrock, verified against S_risk ≥ 60 mathematical thresholds.
+                <h2 className="text-xl font-bold text-slate-950">Underwritten Loan Opportunities</h2>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Pre-assessed via AWS Textract and Bedrock, verified against S_risk ≥ 60 mathematical thresholds.
                 </p>
               </div>
-              <span className="text-xs text-stone-500 font-mono">Real-Time Queue · Sub-Second Underwriting</span>
+              <span className="text-xs text-slate-500 font-mono">Real-Time Queue · Sub-Second Underwriting</span>
             </div>
 
-            <div className="bg-white rounded-xl border border-stone-200/90 shadow-xs overflow-hidden">
+            <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-stone-200 bg-[#FDFCF9] text-stone-600 font-medium">
-                      <th className="py-3.5 px-4">Borrower &amp; Location</th>
+                    <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-semibold">
+                      <th className="py-3.5 px-4">Borrower and Location</th>
                       <th className="py-3.5 px-4">Sector</th>
                       <th className="py-3.5 px-4">Facility Amount</th>
                       <th className="py-3.5 px-4">Tenor</th>
@@ -259,38 +259,38 @@ export default function LenderDashboard() {
                       <th className="py-3.5 px-4 text-right">Commitment</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 text-stone-800">
+                  <tbody className="divide-y divide-slate-100 text-slate-800">
                     {marketplaceLoans.map(loan => (
-                      <tr key={loan.id} className="hover:bg-stone-50/60 transition">
+                      <tr key={loan.id} className="hover:bg-slate-50/70 transition">
                         <td className="py-3.5 px-4">
-                          <div className="font-semibold text-stone-900">{loan.borrower}</div>
-                          <div className="text-[11px] text-stone-500">{loan.location} · {loan.id}</div>
+                          <div className="font-semibold text-slate-900">{loan.borrower}</div>
+                          <div className="text-[11px] text-slate-500 font-mono">{loan.location} ({loan.id})</div>
                         </td>
-                        <td className="py-3.5 px-4 text-stone-600">{loan.sector}</td>
-                        <td className="py-3.5 px-4 font-serif text-sm font-semibold text-stone-900">
+                        <td className="py-3.5 px-4 text-slate-600">{loan.sector}</td>
+                        <td className="py-3.5 px-4 font-bold font-mono text-slate-950">
                           ${loan.amount}.00
                         </td>
-                        <td className="py-3.5 px-4 text-stone-600">{loan.termDays} Days</td>
+                        <td className="py-3.5 px-4 text-slate-600">{loan.termDays} Days</td>
                         <td className="py-3.5 px-4">
-                          <span className="font-mono font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
+                          <span className="font-mono font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
                             {loan.riskScore} / 100
                           </span>
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="font-mono text-stone-700 bg-stone-100 px-2 py-0.5 rounded">
+                          <span className="font-mono text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
                             Tier {loan.tier}
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           {loan.funded ? (
-                            <span className="text-emerald-700 font-medium bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
+                            <span className="text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
                               ✓ Funded
                             </span>
                           ) : (
                             <button
                               onClick={() => handleFund(loan.id, loan.amount)}
                               disabled={loadingLoanId === loan.id}
-                              className="bg-[#8B3319] hover:bg-[#742B14] text-white px-3 py-1.5 rounded-md font-medium text-xs transition shadow-2xs disabled:opacity-50"
+                              className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs transition shadow-2xs disabled:opacity-50"
                             >
                               {loadingLoanId === loan.id ? 'Committing...' : `Fund $${loan.amount}`}
                             </button>
@@ -303,105 +303,105 @@ export default function LenderDashboard() {
               </div>
             </div>
 
-            <div className="bg-[#FDFCF9] border border-stone-200 rounded-lg p-4 text-xs text-stone-600 leading-relaxed flex items-start justify-between gap-4">
+            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-600 leading-relaxed flex items-start justify-between gap-4">
               <div>
-                <strong>Atomic Execution Policy:</strong> All loan commitments execute via Amazon DynamoDB <code className="bg-stone-100 px-1 py-0.5 rounded font-mono text-[11px]">TransactWriteItems</code> ensuring single-atomic lock. If another syndicate commits simultaneously, funds remain unencumbered.
+                <strong>Atomic Execution Policy:</strong> All loan commitments execute via Amazon DynamoDB <code className="bg-slate-200 px-1 py-0.5 rounded font-mono text-[11px]">TransactWriteItems</code> ensuring single-atomic lock. If another syndicate commits simultaneously, funds remain unencumbered.
               </div>
-              <span className="font-mono text-[11px] text-stone-500 whitespace-nowrap">Invariant INV-S2 Compliant</span>
+              <span className="font-mono text-[11px] text-slate-500 whitespace-nowrap">INV-S2 Compliant</span>
             </div>
           </div>
         ) : (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Portfolio Tier Distribution Card */}
-              <div className="bg-white p-6 rounded-xl border border-stone-200/90 shadow-xs">
-                <h3 className="font-serif text-xl text-stone-900 font-medium mb-1">Portfolio Tier Diversification</h3>
-                <p className="text-xs text-stone-500 mb-5">Principal distribution across the 7-tier credit ladder</p>
+              <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
+                <h3 className="text-lg font-bold text-slate-950 mb-1">Portfolio Tier Diversification</h3>
+                <p className="text-xs text-slate-500 mb-5">Principal distribution across the 7-tier credit ladder</p>
 
-                <div className="space-y-3 text-xs">
+                <div className="space-y-3.5 text-xs">
                   <div>
-                    <div className="flex justify-between text-stone-600 mb-1">
-                      <span>Tier 1 &amp; 2 ($50 – $150 Micro)</span>
-                      <span className="font-mono font-medium">18.5% ($3,413.00)</span>
+                    <div className="flex justify-between text-slate-600 mb-1">
+                      <span>Tier 1 and 2 ($50 to $150 Micro)</span>
+                      <span className="font-mono font-semibold text-slate-900">18.5% ($3,413.00)</span>
                     </div>
-                    <div className="w-full bg-stone-100 rounded-full h-2">
-                      <div className="bg-[#96371A] h-2 rounded-full" style={{ width: '18.5%' }}></div>
+                    <div className="w-full bg-slate-100 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: '18.5%' }}></div>
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-stone-600 mb-1">
-                      <span>Tier 3 &amp; 4 ($350 – $750 Enterprise)</span>
-                      <span className="font-mono font-medium">52.0% ($9,594.00)</span>
+                    <div className="flex justify-between text-slate-600 mb-1">
+                      <span>Tier 3 and 4 ($350 to $750 Enterprise)</span>
+                      <span className="font-mono font-semibold text-slate-900">52.0% ($9,594.00)</span>
                     </div>
-                    <div className="w-full bg-stone-100 rounded-full h-2">
-                      <div className="bg-[#96371A] h-2 rounded-full" style={{ width: '52%' }}></div>
+                    <div className="w-full bg-slate-100 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: '52%' }}></div>
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-stone-600 mb-1">
+                    <div className="flex justify-between text-slate-600 mb-1">
                       <span>Tier 5 ($1,500 Regional Trader)</span>
-                      <span className="font-mono font-medium">19.5% ($3,597.00)</span>
+                      <span className="font-mono font-semibold text-slate-900">19.5% ($3,597.00)</span>
                     </div>
-                    <div className="w-full bg-stone-100 rounded-full h-2">
-                      <div className="bg-[#96371A] h-2 rounded-full" style={{ width: '19.5%' }}></div>
+                    <div className="w-full bg-slate-100 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: '19.5%' }}></div>
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-stone-600 mb-1">
-                      <span>Tier 6 &amp; 7 ($3,000 – $5,000 Sovereign)</span>
-                      <span className="font-mono font-medium">10.0% ($1,846.00)</span>
+                    <div className="flex justify-between text-slate-600 mb-1">
+                      <span>Tier 6 and 7 ($3,000 to $5,000 Sovereign)</span>
+                      <span className="font-mono font-semibold text-slate-900">10.0% ($1,846.00)</span>
                     </div>
-                    <div className="w-full bg-stone-100 rounded-full h-2">
-                      <div className="bg-[#96371A] h-2 rounded-full" style={{ width: '10%' }}></div>
+                    <div className="w-full bg-slate-100 rounded-full h-2">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: '10%' }}></div>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Repayment Health & Aging Matrix */}
-              <div className="bg-white p-6 rounded-xl border border-stone-200/90 shadow-xs">
-                <h3 className="font-serif text-xl text-stone-900 font-medium mb-1">Repayment Aging Matrix</h3>
-                <p className="text-xs text-stone-500 mb-5">Surveillance status monitored by AWS Step Functions</p>
+              <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
+                <h3 className="text-lg font-bold text-slate-950 mb-1">Repayment Aging Matrix</h3>
+                <p className="text-xs text-slate-500 mb-5">Surveillance status monitored by AWS Step Functions</p>
 
                 <div className="space-y-3 text-xs">
-                  <div className="flex items-center justify-between p-2.5 rounded bg-emerald-50/70 border border-emerald-100">
-                    <span className="text-emerald-900 font-medium">Current (On-Schedule)</span>
-                    <span className="font-mono font-semibold text-emerald-800">95.4% (51 Loans)</span>
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <span className="text-emerald-900 font-semibold">Current (On-Schedule)</span>
+                    <span className="font-mono font-bold text-emerald-800">95.4% (51 Loans)</span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 rounded bg-amber-50/70 border border-amber-100">
-                    <span className="text-amber-900 font-medium">Grace Window (1–15 Days)</span>
-                    <span className="font-mono font-semibold text-amber-800">4.6% (3 Loans)</span>
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-amber-50 border border-amber-200">
+                    <span className="text-amber-900 font-semibold">Grace Window (1 to 15 Days)</span>
+                    <span className="font-mono font-bold text-amber-800">4.6% (3 Loans)</span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 rounded bg-stone-50 border border-stone-200">
-                    <span className="text-stone-600 font-medium">Past Due (16–30 Days)</span>
-                    <span className="font-mono text-stone-600">0.0% (0 Loans)</span>
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span className="text-slate-600 font-medium">Past Due (16 to 30 Days)</span>
+                    <span className="font-mono text-slate-600">0.0% (0 Loans)</span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 rounded bg-stone-50 border border-stone-200">
-                    <span className="text-stone-600 font-medium">Defaulted (&gt;30 Days)</span>
-                    <span className="font-mono text-stone-600">0.0% (Covered by CECL Reserve)</span>
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span className="text-slate-600 font-medium">Defaulted (&gt;30 Days)</span>
+                    <span className="font-mono text-slate-600">0.0% (Covered by CECL Reserve)</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Quantitative Simulation Callout */}
-            <div className="bg-[#FDFCF9] rounded-xl p-6 border border-stone-200 text-xs text-stone-700">
-              <div className="flex items-center justify-between pb-3 border-b border-stone-200 mb-3">
-                <span className="font-serif text-lg font-medium text-stone-900">
+            <div className="bg-white rounded-xl p-6 border border-slate-200 text-xs text-slate-700 shadow-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
+                <span className="text-base font-bold text-slate-950">
                   Institutional Mathematical Modeling Suite
                 </span>
-                <span className="font-mono text-[11px] text-[#96371A]">Python 3 / NumPy / SciPy</span>
+                <span className="font-mono text-xs text-blue-600 font-semibold">Python 3 / NumPy / SciPy</span>
               </div>
-              <p className="leading-relaxed text-stone-600 mb-3">
-                LenderX includes an offline quantitative risk simulation suite that models borrower career migration via Discrete-Time Markov Chains (DTMC), calculates Merton &amp; Black-Cox structural default barriers, and executes a 50,000-scenario Copula Monte Carlo simulation (Gaussian vs. Student-t) across severe macroeconomic contractions (Z = -2.0).
+              <p className="leading-relaxed text-slate-600 mb-3">
+                LenderX includes an offline quantitative risk simulation suite that models borrower career migration via Discrete-Time Markov Chains (DTMC), calculates Merton and Black-Cox structural default barriers, and executes a 50,000-scenario Copula Monte Carlo simulation (Gaussian vs. Student-t) across severe macroeconomic contractions (Z = -2.0).
               </p>
-              <div className="bg-[#1C1917] text-stone-300 font-mono p-3 rounded text-[11px] select-all">
+              <div className="bg-slate-950 text-slate-200 font-mono p-3 rounded-lg text-xs select-all">
                 $ python3 -m quantitative_engine.run_full_simulation
               </div>
             </div>
