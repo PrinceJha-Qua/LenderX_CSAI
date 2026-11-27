@@ -36,85 +36,78 @@ export default function LenderDashboard() {
   };
 
   return (
-    <div className="w-full min-h-screen font-sans bg-slate-50">
+    <div className="w-full min-h-screen font-sans bg-[#F9F6F0] text-stone-900">
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#064e3b] text-white px-6 py-4 rounded-xl shadow-2xl animate-in slide-in-from-bottom-4">
-          <p className="font-bold text-sm">{toast}</p>
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1C1917] text-white px-5 py-3 rounded-lg shadow-xl border border-stone-700 animate-in slide-in-from-bottom-4">
+          <p className="font-medium text-xs md:text-sm">{toast}</p>
         </div>
       )}
 
-      
-{/*  Top Sol Banner: Announcements of the Commons  */}
-<div className="bg-[#064e3b] text-[#ecfdf5] px-4 py-2 text-xs font-medium flex items-center justify-between tracking-wide border-b border-[#047857]/50 sticky top-0 z-50">
-<div className="max-w-7xl mx-auto w-full flex items-center justify-between">
-<div className="flex items-center gap-2">
-<span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#10b981] text-[#091712] text-[11px] font-bold">☀</span>
-<span><strong>Solar Commons Equinox:</strong> 42 new regenerative community farms funded this cycle across Sub-Saharan Africa and SEA.</span>
-</div>
-<div className="hidden md:flex items-center gap-4 text-[11px] text-[#d1fae5]/90">
-<span className="flex items-center gap-1">
-<svg className="w-3.5 h-3.5 text-[#34d399]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"></path></svg>
-          100% On-Chain Regenerative Audit Verified
-        </span>
-<button onClick={() => setActiveTab("My Returns")} className="underline hover:text-white">Read Impact Ledger →</button>
-</div>
-</div>
-</div>
-<div className="flex flex-1 max-w-[1600px] w-full mx-auto">
-{/*  Artisanal Eco-Sidebar Navigation  */}
-<aside className="w-64 bg-[#091712] text-[#f2f8f5] flex-shrink-0 flex flex-col justify-between p-6 border-r border-[#142921] hidden xl:flex my-3 ml-3 rounded-2xl shadow-xl sticky top-12 h-[calc(100vh-4rem)]">
-<div>
-{/*  Brand Signature  */}
-<div className="flex items-center justify-between pb-6 border-b border-[#163327]">
-  <div className="flex items-center gap-2">
-    <img src="/logo-white.png" alt="LenderX" className="h-7 w-auto object-contain" />
-    <span className="text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.5 bg-[#059669] text-white rounded">Sol</span>
-  </div>
-</div>
-{/*  Navigation Links  */}
-
-<nav className="mt-6 space-y-1.5">
-  {['Harvest Overview', 'Global Projects', 'My Returns', 'Tax Documents'].map(tab => (
-    <button 
-      key={tab}
-      onClick={() => setActiveTab(tab)}
-      className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-xs tracking-wide transition ${activeTab === tab ? 'bg-[#142921] text-[#34d399] border border-[#10b981]/30 shadow-inner' : 'text-[#a7f3d0]/75 hover:text-white hover:bg-[#12241d]'}`}
-    >
-      {tab === 'Harvest Overview' && <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>}
-      {tab === 'Global Projects' && <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582"></path></svg>}
-      {tab === 'My Returns' && <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>}
-      {tab === 'Tax Documents' && <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>}
-      {tab}
-    </button>
-  ))}
-</nav>
-
-{/*  Seasonal Earth Wisdom Quote  */}
-<div className="mt-8 p-4 rounded-xl bg-[#0e1f18] border border-[#1b3d30] relative overflow-hidden">
-<span className="text-[10px] tracking-widest text-[#34d399] font-bold uppercase block mb-1">Commons Philosophy</span>
-<p className="font-garamond italic text-xs text-[#ecfdf5] leading-relaxed">
-            "Capital is not a master; it is compost. Used wisely, it regenerates soil and human dignity."
-          </p>
-</div>
-</div>
-{/*  User Profile & Stewardship  */}
-<div className="pt-4 border-t border-[#163327]">
-<div className="p-2.5 bg-[#06120e] rounded-xl border border-[#163327] flex items-center gap-3">
-<div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#059669] to-[#34d399] text-[#091712] flex items-center justify-center font-bold text-xs shadow">
-            JD
+      {/*  Top Banner: Platform Allocation Cycle  */}
+      <div className="bg-[#1C1917] text-stone-300 px-4 py-2 text-xs font-medium flex items-center justify-between border-b border-stone-800 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#96371A]"></span>
+            <span><strong>Global Capital Syndication:</strong> Micro-credit tranches actively syndicated across verified smallholder cooperatives.</span>
           </div>
-<div className="flex-1 min-w-0">
-<p className="text-xs font-semibold text-white truncate">James D.</p>
-<p className="text-[10px] text-[#34d399] font-medium flex items-center gap-1">
-<span className="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Tier III Solar Steward
-            </p>
-</div>
-<button onClick={() => { setToast("Opening Profile Settings..."); setTimeout(() => setToast(""), 3000); }} className="text-[#a7f3d0]/70 hover:text-white p-1" title="Settings">
-<svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-</button>
-</div>
-</div>
-</aside>
+          <div className="hidden md:flex items-center gap-4 text-xs text-stone-400">
+            <span>Verified Integer-Cent Audit Trail</span>
+            <button onClick={() => setActiveTab("My Returns")} className="underline hover:text-white text-stone-300">Read Portfolio Ledger →</button>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 max-w-[1600px] w-full mx-auto">
+        {/*  Editorial Sidebar Navigation  */}
+        <aside className="w-64 bg-[#FDFCF9] text-stone-800 flex-shrink-0 flex flex-col justify-between p-6 border-r border-[#E8E2D5] hidden xl:flex my-3 ml-3 rounded-xl shadow-2xs sticky top-12 h-[calc(100vh-4rem)]">
+          <div>
+            {/*  Brand Signature  */}
+            <div className="flex items-center justify-between pb-5 border-b border-stone-200">
+              <div className="flex items-center gap-2">
+                <span className="font-serif text-xl font-bold text-stone-900">
+                  Lender<span className="text-[#96371A]">X</span>
+                </span>
+                <span className="text-xs uppercase font-semibold px-2 py-0.5 bg-[#FBF0EB] text-[#96371A] rounded">Investor</span>
+              </div>
+            </div>
+
+            {/*  Navigation Links  */}
+            <nav className="mt-6 space-y-1">
+              {['Harvest Overview', 'Global Projects', 'My Returns', 'Tax Documents'].map(tab => (
+                <button 
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md font-medium text-xs transition ${
+                    activeTab === tab
+                      ? 'bg-[#8B3319] text-white shadow-xs'
+                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </nav>
+
+            <div className="mt-8 p-4 rounded-lg bg-[#F9F6F0] border border-stone-200">
+              <span className="text-xs text-[#96371A] font-semibold block mb-1">Portfolio Policy</span>
+              <p className="font-serif italic text-xs text-stone-700 leading-relaxed">
+                "Direct working capital syndicated to verified unbanked merchants based on actual turnover."
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-stone-200">
+            <div className="p-2.5 bg-[#F9F6F0] rounded-lg border border-stone-200 flex items-center gap-3">
+              <div className="w-8 h-8 rounded-md bg-[#8B3319] text-white flex items-center justify-center font-bold text-xs">
+                JD
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold text-stone-900 truncate">James D.</p>
+                <p className="text-[11px] text-stone-500">Impact Capital Syndicate</p>
+              </div>
+            </div>
+          </div>
+        </aside>
 {/*  Main Editorial Canvas  */}
 {activeTab === 'Harvest Overview' && (
 <main className="flex-1 px-4 sm:px-8 py-6 max-w-full overflow-hidden">

@@ -48,127 +48,90 @@ export default function BorrowerDashboard() {
     }
   };
   return (
-    <div className="w-full min-h-screen font-sans bg-slate-50">
+    <div className="w-full min-h-screen font-sans bg-[#F9F6F0] text-stone-900">
       {/*  BEGIN: MainContentArea  */}
-      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 bg-topo-hills">
+      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 {activeTab === 'Overview' && (
 <div className="space-y-8">
 {/*  BEGIN: Editorial Header & Borrower Banner  */}
-<section className="relative overflow-hidden rounded-3xl bg-[#0c3b2e] text-white shadow-xl" data-purpose="primary-borrower-banner">
+<section className="relative overflow-hidden rounded-2xl bg-[#1C1917] text-white shadow-sm border border-stone-800" data-purpose="primary-borrower-banner">
 <div className="grid grid-cols-1 lg:grid-cols-12">
 {/*  Left Copy Column  */}
 <div className="lg:col-span-7 p-8 sm:p-10 md:p-12 flex flex-col justify-between z-10">
 <div>
-<div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-400/30 text-emerald-200 text-xs font-bold uppercase tracking-[0.14em] mb-4">
-<span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Tier 3 Verified Enterprise
-          </div>
-<h1 className="text-3xl sm:text-4xl md:text-5xl font-editorial font-bold tracking-[0.035em] text-white leading-[1.18] mb-4">
-            Scaling with Purpose, Amina
-          </h1>
-<p className="text-emerald-100/90 text-base sm:text-lg leading-relaxed max-w-xl font-light tracking-[0.015em]">
-            Enterprise Tier 3 unlocked — Expand your working capital with transparent fixed-rate micro-facilities designed for growing merchants and regional leaders.
-          </p>
+<div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-stone-800 border border-stone-700 text-[#FBF0EB] text-xs font-medium mb-4">
+  <span className="w-2 h-2 rounded-full bg-[#96371A]"></span>
+  <span>Tier 3 Verified Enterprise · Amina M.</span>
 </div>
-<div className="mt-8 pt-6 border-t border-emerald-800/60 flex flex-wrap items-center gap-6 text-xs text-emerald-200/90 tracking-[0.02em]">
-<div className="flex items-center gap-2">
-<svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" strokeLinecap="round" strokeLinejoin="round"></path></svg>
-<span className="tracking-[0.02em]">Institutional Credit Underwriting</span>
+<h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-white leading-[1.18] mb-4">
+  Scaling with purpose, Amina.
+</h1>
+<p className="text-stone-300 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+  Tier 3 credit unlocked — Access working capital facilities designed for established informal merchants with verified transaction histories.
+</p>
 </div>
-<div className="flex items-center gap-2">
-<svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-<span className="tracking-[0.02em]">Instant Disbursement</span>
+<div className="mt-8 pt-6 border-t border-stone-800 flex flex-wrap items-center gap-6 text-xs text-stone-400">
+  <div className="flex items-center gap-2">
+    <span className="text-[#96371A] font-semibold">✓</span>
+    <span>Document-Led Underwriting</span>
+  </div>
+  <div className="flex items-center gap-2">
+    <span className="text-[#96371A] font-semibold">✓</span>
+    <span>Automated Disbursement</span>
+  </div>
+  <div className="flex items-center gap-2">
+    <span className="font-serif italic text-stone-300">“Progressive credit based on real commercial activity.”</span>
+  </div>
 </div>
-<div className="flex items-center gap-2">
-<span className="font-editorial-italic text-sm text-emerald-300 tracking-[0.035em]">“Small businesses build brighter tomorrows.”</span>
 </div>
-</div>
-</div>
-{/*  Right Borrower Image Column using IMAGE_4  */}
-<div className="lg:col-span-5 relative min-h-[300px] lg:min-h-full overflow-hidden bg-emerald-950">
-<img alt="Amina M. - Confident enterprise entrepreneur in her boutique store" className="object-cover object-center w-full h-full min-h-[320px] max-h-[420px] lg:max-h-none filter brightness-95 contrast-105" src="https://lh3.googleusercontent.com/aida/AEtjO1WgzDVj5SM8zyhRVNe9m5z9CMbGAtXun_FpMAA2p6GFYAzoa3GXCyZWQPCAa4uqkTZJGHZyfQimXoux26n3e6ZjgAsbKL3JBh0SllN2PDlUmNoi1HTAS_iqWg-GD_Td1ufoSSACFLiEBgfCFvgjyKXHHYjDVOLfzP2WthJeuT5mT2swDZQFYwsjUHuxYGKHj_hMbDX41mzHfGNYJyQ-ucz428G88YQtK5JDjvtW35Whxj1Ft7XsSprpOMsC"/>
-<div className="absolute inset-0 bg-gradient-to-t from-[#0c3b2e] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#0c3b2e] lg:via-transparent lg:to-transparent"></div>
-<div className="absolute bottom-6 right-6 text-right select-none pointer-events-none">
-<span className="block text-2xl sm:text-3xl font-editorial font-bold text-amber-200/90 tracking-[0.04em] drop-shadow leading-tight">
-            Bigger<br/>Businesses<br/><span className="text-white/95">Brighter</span><br/>Communities
-          </span>
-</div>
+{/*  Right Borrower Image Column  */}
+<div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full overflow-hidden bg-stone-900">
+<img alt="Amina M. - Confident enterprise entrepreneur in her boutique store" className="object-cover object-center w-full h-full min-h-[260px] max-h-[380px] lg:max-h-none filter brightness-95" src="https://lh3.googleusercontent.com/aida/AEtjO1WgzDVj5SM8zyhRVNe9m5z9CMbGAtXun_FpMAA2p6GFYAzoa3GXCyZWQPCAa4uqkTZJGHZyfQimXoux26n3e6ZjgAsbKL3JBh0SllN2PDlUmNoi1HTAS_iqWg-GD_Td1ufoSSACFLiEBgfCFvgjyKXHHYjDVOLfzP2WthJeuT5mT2swDZQFYwsjUHuxYGKHj_hMbDX41mzHfGNYJyQ-ucz428G88YQtK5JDjvtW35Whxj1Ft7XsSprpOMsC"/>
+<div className="absolute inset-0 bg-gradient-to-t from-[#1C1917] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#1C1917] lg:via-transparent lg:to-transparent"></div>
 </div>
 </div>
 </section>
 {/*  END: Editorial Header & Borrower Banner  */}
 {/*  BEGIN: Expansive Horizontal Stats Banner  */}
-<section className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-6 sm:p-8" data-purpose="horizontal-metrics-banner">
-<div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:divide-x md:divide-slate-100">
+<section className="bg-white rounded-xl border border-stone-200/90 shadow-2xs p-6 sm:p-8" data-purpose="horizontal-metrics-banner">
+<div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:divide-x md:divide-stone-100">
 {/*  Metric 1: Credit Level  */}
 <div className="flex items-start space-x-4">
-<div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
-<svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" viewBox="0 0 24 24">
-<polyline points="20 6 9 17 4 12"></polyline>
-</svg>
-</div>
 <div>
-<p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Credit Level</p>
-<div className="text-3xl font-extrabold text-slate-900 mt-1 font-editorial tracking-[0.04em]">Tier 3</div>
-<div className="mt-1 flex items-center text-xs font-semibold text-emerald-700 tracking-[0.015em]">
-<svg className="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-<path d="M5 10l7-7m0 0l7 7m-7-7v18" strokeLinecap="round" strokeLinejoin="round"></path>
-</svg>
-<span>Good track record!</span>
+<p className="text-xs font-semibold text-stone-500 uppercase tracking-wider">Credit Level</p>
+<div className="text-3xl font-serif text-stone-900 mt-1">Tier 3</div>
+<div className="mt-1 flex items-center text-xs text-stone-600 font-medium">
+<span>Verified track record</span>
 </div>
 </div>
 </div>
 {/*  Metric 2: Credit Limit  */}
 <div className="md:pl-6 flex items-start space-x-4">
-<div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
-<svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
-<rect height="14" rx="2" width="20" x="2" y="7"></rect>
-<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-</svg>
-</div>
 <div>
-<p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Available Limit</p>
-<div className="text-3xl font-extrabold text-slate-900 mt-1 font-editorial tracking-[0.04em]">$350.00</div>
-<div className="mt-1 flex items-center text-xs font-semibold text-emerald-700 tracking-[0.015em]">
-<svg className="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-<path d="M5 10l7-7m0 0l7 7m-7-7v18" strokeLinecap="round" strokeLinejoin="round"></path>
-</svg>
-<span>+$200 from last level</span>
+<p className="text-xs font-semibold text-stone-500 uppercase tracking-wider">Available Limit</p>
+<div className="text-3xl font-serif text-[#96371A] mt-1 font-medium">$350.00</div>
+<div className="mt-1 flex items-center text-xs text-stone-600 font-medium">
+<span>+$200 from Tier 2 baseline</span>
 </div>
 </div>
 </div>
 {/*  Metric 3: Active Loan Balance  */}
 <div className="md:pl-6 flex items-start space-x-4">
-<div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0">
-<svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" viewBox="0 0 24 24">
-<rect height="14" rx="2" width="20" x="2" y="5"></rect>
-<circle cx="12" cy="12" r="3"></circle>
-</svg>
-</div>
 <div>
-<p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Active Balance</p>
-<div className="text-3xl font-extrabold text-slate-900 mt-1 font-editorial tracking-[0.04em]">$120.00</div>
-<div className="mt-1 flex items-center text-xs font-semibold text-rose-600 tracking-[0.015em]">
-<svg className="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="10"></circle>
-<polyline points="12 6 12 12 16 14"></polyline>
-</svg>
-<span>Due in 12 days</span>
+<p className="text-xs font-semibold text-stone-500 uppercase tracking-wider">Active Balance</p>
+<div className="text-3xl font-serif text-stone-900 mt-1">${activeBalance}.00</div>
+<div className="mt-1 flex items-center text-xs text-amber-700 font-medium">
+<span>Scheduled repayment in 12 days</span>
 </div>
 </div>
 </div>
 {/*  Metric 4: Lifetime Repaid  */}
 <div className="md:pl-6 flex items-start space-x-4">
-<div className="w-12 h-12 rounded-xl bg-[#e8f3ee] text-[#0c3b2e] flex items-center justify-center flex-shrink-0">
-<svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round"></path>
-</svg>
-</div>
 <div>
-<p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Lifetime Facilitated</p>
-<div className="text-3xl font-extrabold text-slate-900 mt-1 font-editorial tracking-[0.04em]">$325.00</div>
-<div className="mt-1 flex items-center text-xs font-semibold text-emerald-700 tracking-[0.015em]">
-<span>100% on-time repayment</span>
+<p className="text-xs font-semibold text-stone-500 uppercase tracking-wider">Lifetime Repaid</p>
+<div className="text-3xl font-serif text-stone-900 mt-1">$325.00</div>
+<div className="mt-1 flex items-center text-xs text-emerald-700 font-medium">
+<span>100% on-time completion</span>
 </div>
 </div>
 </div>
@@ -351,121 +314,112 @@ export default function BorrowerDashboard() {
 {/*  RIGHT 4 COLUMNS: Action Rail (Quick Application, Progress Ladder, Calculator)  */}
 <aside className="lg:col-span-4 space-y-6" data-purpose="loan-application-action-rail">
 {/*  Card 1: Loan Application Action & Instant Calculator  */}
-<div className="bg-[#0c3b2e] text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-emerald-900 relative overflow-hidden">
-<div className="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-emerald-700/20 blur-2xl pointer-events-none"></div>
+<div className="bg-white text-stone-900 rounded-xl p-6 sm:p-7 shadow-xs border border-stone-200">
 <div className="flex items-center justify-between mb-4">
-<span className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-300">Action Rail</span>
-<span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-[0.08em] bg-emerald-400 text-[#0c3b2e]">Fast-Track</span>
+<span className="text-xs font-semibold text-[#96371A] uppercase tracking-wider font-mono">Working Capital</span>
+<span className="px-2 py-0.5 rounded text-xs font-medium bg-[#FBF0EB] text-[#96371A] border border-[#F3DCD5]">Tier 3</span>
 </div>
-<h3 className="text-2xl font-bold font-editorial tracking-[0.035em] text-white mb-2">
-          Request New Facility
-        </h3>
-<p className="text-emerald-100/80 text-xs sm:text-sm leading-relaxed mb-5 tracking-[0.015em]">
-          Request funds to purchase bulk inventory, acquire equipment, or expand operations.
-        </p>
+<h3 className="text-2xl font-serif text-stone-900 mb-2">
+  Request New Facility
+</h3>
+<p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+  Apply for inventory restocking or operational supplies up to your Tier 3 limit.
+</p>
 {/*  Quick Loan Calculator Widget  */}
-<div className="bg-emerald-950/60 rounded-2xl p-4 border border-emerald-800/80 mb-5 space-y-3.5">
+<div className="bg-[#F9F6F0] rounded-lg p-4 border border-stone-200 mb-5 space-y-3.5">
 <div className="flex items-center justify-between text-xs">
-<span className="text-emerald-200 tracking-[0.02em]">Desired Amount</span>
-<span className="font-bold text-white text-base font-editorial tracking-[0.04em]">$250.00</span>
+<span className="text-stone-600">Selected Amount</span>
+<span className="font-serif text-stone-900 text-base font-semibold">${amount}.00</span>
 </div>
-<div className="w-full bg-emerald-900 rounded-full h-2">
-<div className="bg-emerald-400 h-2 rounded-full w-[70%]"></div>
+<div className="w-full bg-stone-200 rounded-full h-1.5">
+<div className="bg-[#96371A] h-1.5 rounded-full" style={{ width: `${Math.min((parseFloat(amount || '0') / 350) * 100, 100)}%` }}></div>
 </div>
-<div className="flex justify-between text-[10px] text-emerald-300/70">
-<button onClick={() => setAmount("50")} type="button" className="hover:text-emerald-300 tracking-[0.02em]">Min: $50</button>
-<button onClick={() => setAmount("350")} type="button" className="hover:text-emerald-300 tracking-[0.02em]">Max: $350 (Tier 3)</button>
+<div className="flex justify-between text-[11px] text-stone-500">
+<button onClick={() => setAmount("50")} type="button" className="hover:text-stone-900">Min: $50</button>
+<button onClick={() => setAmount("350")} type="button" className="hover:text-stone-900">Max: $350 (Tier 3)</button>
 </div>
-<div className="pt-3 border-t border-emerald-900/80 grid grid-cols-2 gap-2 text-xs">
+<div className="pt-3 border-t border-stone-200/80 grid grid-cols-2 gap-2 text-xs">
 <div>
-<span className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-300 block">Term Length</span>
-<span className="font-semibold text-white tracking-[0.02em]">60 Days</span>
+<span className="text-[11px] text-stone-500 block">Term Length</span>
+<span className="font-medium text-stone-900">60 Days</span>
 </div>
 <div>
-<span className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-300 block">Est. Bi-Weekly</span>
-<span className="font-semibold text-white tracking-[0.02em]">$65.00</span>
+<span className="text-[11px] text-stone-500 block">Repayment</span>
+<span className="font-medium text-stone-900">Bi-Weekly</span>
 </div>
 </div>
 </div>
-<div className="mt-4 mb-2">
-  <label className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-300 block mb-1">Requested Amount (USD)</label>
+<div className="mt-4 mb-3">
+  <label className="text-xs font-semibold text-stone-700 block mb-1">Amount (USD)</label>
   <input 
     type="number" 
     value={amount} 
     onChange={(e) => setAmount(e.target.value)} 
     placeholder="250.00"
-    className="w-full bg-white/10 border border-emerald-700 rounded-lg px-3 py-2 text-white placeholder-emerald-400/50 outline-none focus:border-emerald-400 tracking-[0.03em]"
+    className="w-full bg-[#FDFCF9] border border-stone-300 rounded-md px-3 py-2 text-stone-900 text-sm outline-none focus:border-[#96371A]"
   />
 </div>
-{error && <p className="text-red-400 text-xs mb-2 tracking-[0.015em]">{error}</p>}
-{successMsg && <p className="text-emerald-300 text-xs mb-2 tracking-[0.015em]">{successMsg}</p>}
+{error && <p className="text-rose-600 text-xs mb-2">{error}</p>}
+{successMsg && <p className="text-emerald-700 text-xs mb-2 font-medium">{successMsg}</p>}
 <button 
   onClick={handleApply}
   disabled={isLoading}
-  className="w-full inline-flex items-center justify-center space-x-2 bg-white text-[#0c3b2e] hover:bg-emerald-50 px-5 py-3.5 rounded-xl font-bold text-sm transition-all shadow-md active:scale-95 disabled:opacity-50" 
+  className="w-full inline-flex items-center justify-center space-x-2 bg-[#8B3319] hover:bg-[#742B14] text-white px-5 py-3 rounded-md font-medium text-sm transition shadow-xs disabled:opacity-50" 
   type="button"
 >
-<span className="tracking-[0.02em]">{isLoading ? 'Processing...' : `Apply for $${amount || '0'} Now`}</span>
-<svg className="w-4 h-4 font-bold" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-<path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round"></path>
-</svg>
+  <span>{isLoading ? 'Processing...' : `Submit Application for $${amount || '0'}`}</span>
+  <span>→</span>
 </button>
-<p className="text-center text-[11px] text-emerald-200/70 mt-3 mb-2 tracking-[0.02em]">Fixed rate. No hidden fees. Instant decision.</p>
-<Link to="/wizard" className="w-full inline-flex items-center justify-center space-x-2 bg-emerald-900 text-emerald-300 hover:bg-emerald-800 px-5 py-3.5 rounded-xl font-bold text-sm transition-all shadow-md mt-2">
-  <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <rect width="16" height="16" x="4" y="4" rx="2"></rect>
-    <rect width="6" height="6" x="9" y="9" rx="1"></rect>
-    <path d="M15 2v2m0 16v2M2 15h2m0-6h2M20 15h2m0-6h2M9 2v2m0 16v2"></path>
-  </svg>
-  <span className="tracking-[0.03em]">Instant AI Underwriting</span>
+<Link to="/wizard" className="w-full inline-flex items-center justify-center space-x-2 bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 px-5 py-2.5 rounded-md text-xs font-medium transition mt-2">
+  <span>Launch Underwriting Simulation</span>
 </Link>
+</div>
 
-</div>
 {/*  Card 2: Vertical Credit Progress Ladder  */}
-<div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+<div className="bg-white rounded-xl p-6 border border-stone-200 shadow-xs">
 <div className="flex items-center justify-between mb-4">
-<h4 className="text-base font-bold font-editorial tracking-[0.035em] text-slate-900">Credit Progress Ladder</h4>
-<span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full tracking-[0.02em]">Level 3 of 5</span>
+<h4 className="text-lg font-serif text-stone-900 font-medium">Credit Progress Ladder</h4>
+<span className="text-xs font-medium text-[#96371A] bg-[#FBF0EB] px-2 py-0.5 rounded">Level 3 of 7</span>
 </div>
-<p className="text-xs text-slate-500 mb-5 tracking-[0.015em] leading-relaxed">Each prompt loan repayment automatically unlocks increased capital thresholds.</p>
-<div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+<p className="text-xs text-stone-600 mb-5 leading-relaxed">Each prompt loan repayment unlocks increased capital thresholds.</p>
+<div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-stone-200">
 {/*  Ladder Step 1: Completed  */}
 <div className="relative flex items-start space-x-3">
-<div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center ring-4 ring-white">
-<svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#96371A] text-white flex items-center justify-center text-[10px] ring-4 ring-white">
+✓
 </div>
 <div>
 <div className="flex items-center gap-2">
-<span className="text-xs font-bold text-slate-900 tracking-[0.02em]">Level 1: Seed Micro</span>
-<span className="text-[11px] text-emerald-700 font-semibold tracking-[0.02em]">$50 Limit</span>
+<span className="text-xs font-semibold text-stone-900">Level 1: Seed Micro</span>
+<span className="text-xs text-stone-500 font-mono">$50</span>
 </div>
-<p className="text-[11px] text-slate-500 font-medium tracking-[0.015em]">Completed December 2023</p>
+<p className="text-[11px] text-stone-500">Completed December 2023</p>
 </div>
 </div>
 {/*  Ladder Step 2: Completed  */}
 <div className="relative flex items-start space-x-3">
-<div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center ring-4 ring-white">
-<svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+<div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#96371A] text-white flex items-center justify-center text-[10px] ring-4 ring-white">
+✓
 </div>
 <div>
 <div className="flex items-center gap-2">
-<span className="text-xs font-bold text-slate-900 tracking-[0.02em]">Level 2: Artisan Growth</span>
-<span className="text-[11px] text-emerald-700 font-semibold tracking-[0.02em]">$150 Limit</span>
+<span className="text-xs font-semibold text-stone-900">Level 2: Artisan Growth</span>
+<span className="text-xs text-stone-500 font-mono">$150</span>
 </div>
-<p className="text-[11px] text-slate-500 font-medium tracking-[0.015em]">Completed April 2024</p>
+<p className="text-[11px] text-stone-500">Completed April 2024</p>
 </div>
 </div>
 {/*  Ladder Step 3: Current Active Tier  */}
 <div className="relative flex items-start space-x-3">
-<div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#0c3b2e] text-emerald-300 flex items-center justify-center ring-4 ring-emerald-100">
-<span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+<div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-stone-900 text-white flex items-center justify-center text-[10px] ring-4 ring-white">
+●
 </div>
 <div>
 <div className="flex items-center gap-2">
-<span className="text-xs font-bold text-[#0c3b2e] tracking-[0.02em]">Level 3: Enterprise Merchant</span>
-<span className="text-[11px] font-bold text-[#0c3b2e] bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 tracking-[0.02em]">$350 Limit</span>
+<span className="text-xs font-semibold text-stone-900">Level 3: Enterprise Merchant</span>
+<span className="text-xs text-[#96371A] font-semibold bg-[#FBF0EB] px-1.5 py-0.5 rounded font-mono">$350 Limit</span>
 </div>
-<p className="text-[11px] text-emerald-700 font-medium mt-0.5 tracking-[0.015em]">Current Active Tier (Good Standing)</p>
+<p className="text-[11px] text-stone-600 font-medium">Current Active Level</p>
 </div>
 </div>
 {/*  Ladder Step 4: Next Level  */}

@@ -13,146 +13,120 @@ function GlobalNavbar() {
   const activeTab = searchParams.get('tab') || 'Overview';
 
   const borrowerTabs = [
-    {
-      id: 'Overview',
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" strokeLinecap="round" strokeLinejoin="round" />
-          <polyline points="9 22 9 12 15 12 15 22" />
-        </svg>
-      )
-    },
-    {
-      id: 'Facilities',
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <rect height="14" rx="2" width="20" x="2" y="5" />
-          <line x1="2" x2="22" y1="10" y2="10" />
-        </svg>
-      )
-    },
-    {
-      id: 'Documents',
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" strokeLinecap="round" strokeLinejoin="round" />
-          <polyline points="14 2 14 8 20 8" />
-        </svg>
-      )
-    },
-    {
-      id: 'Network',
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )
-    },
-    {
-      id: 'Support',
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="12" x2="12.01" y1="17" y2="17" />
-        </svg>
-      )
-    }
+    { id: 'Overview', label: 'Overview' },
+    { id: 'Facilities', label: 'Credit Facilities' },
+    { id: 'Documents', label: 'Business Documents' },
+    { id: 'Network', label: 'Merchant Network' },
+    { id: 'Support', label: 'Programme Support' }
   ];
 
   return (
-    <nav className="sticky top-0 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs z-[9999] px-4 sm:px-6 py-2.5 flex items-center justify-between transition-all">
-      {/* Left: Brand Identity with official logo */}
-      <div className="flex items-center gap-3 flex-shrink-0">
-        <Link to="/" className="flex items-center gap-2 group transition-transform hover:scale-[1.01]">
-          <img src="/logo.png" alt="LenderX" className="h-8 w-auto object-contain" />
-        </Link>
-        {isBorrower && (
-          <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded text-[10px] uppercase font-bold tracking-[0.14em] bg-emerald-50 text-emerald-800 border border-emerald-200/80">
-            Enterprise
-          </span>
-        )}
-      </div>
+    <header className="sticky top-0 w-full bg-[#F9F6F0]/95 backdrop-blur-md border-b border-[#E8E2D5] z-[9999] transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+        {/* Left: Brand Identity matching the screenshot */}
+        <div className="flex items-center gap-4 sm:gap-6 flex-shrink-0">
+          <Link to="/" className="flex items-center group">
+            <span className="font-serif text-2xl font-bold tracking-tight text-stone-900">
+              Lender<span className="text-[#96371A]">X</span>
+            </span>
+          </Link>
+          
+          <span className="text-stone-300 font-light select-none text-xl hidden sm:inline">|</span>
 
-      {/* Center: When on /borrower, render Borrower Portal tabs; otherwise render main nav links */}
-      {isBorrower ? (
-        <div className="flex items-center overflow-x-auto py-0.5 px-1 bg-slate-100/90 rounded-full border border-slate-200/80 mx-2">
-          {borrowerTabs.map(tab => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setSearchParams({ tab: tab.id })}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer tracking-[0.02em] ${
-                  isActive
-                    ? 'bg-white text-[#0c3b2e] shadow-xs ring-1 ring-slate-200/70 font-bold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-                }`}
-              >
-                {tab.icon}
-                <span>{tab.id}</span>
-              </button>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 tracking-[0.02em]">
-          <Link
-            to="/"
-            className={`transition hover:text-emerald-700 ${location.pathname === '/' ? 'text-emerald-700 font-bold' : ''}`}
-          >
-            Home
-          </Link>
-          <Link
-            to="/borrower"
-            className={`transition hover:text-emerald-700 ${location.pathname === '/borrower' ? 'text-emerald-700 font-bold' : ''}`}
-          >
-            Borrower Portal
-          </Link>
-          <Link
-            to="/lender"
-            className={`transition hover:text-emerald-700 ${location.pathname === '/lender' ? 'text-emerald-700 font-bold' : ''}`}
-          >
-            Lender Harvest
-          </Link>
-        </div>
-      )}
-
-      {/* Right: Action and User Profile area */}
-      <div className="flex items-center gap-3 flex-shrink-0">
-        {isBorrower ? (
-          <>
-            <div className="hidden md:flex items-center gap-3 text-xs font-semibold text-slate-500 mr-1 tracking-[0.02em]">
-              <Link to="/" className="hover:text-emerald-700 transition">Home</Link>
-              <span className="text-slate-300">/</span>
-              <Link to="/lender" className="hover:text-emerald-700 transition">Lender</Link>
-            </div>
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-6 text-sm">
             <Link
-              to="/wizard"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs transition tracking-[0.03em]"
+              to="/"
+              className={`transition-all pb-0.5 ${
+                location.pathname === '/'
+                  ? 'text-stone-900 font-semibold border-b-2 border-[#96371A]'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
             >
-              Run AI Demo
+              Platform
             </Link>
-            <div className="flex items-center space-x-2 pl-2 border-l border-slate-200">
-              <div className="w-8 h-8 rounded-full bg-[#0c3b2e] text-emerald-200 ring-2 ring-emerald-100 flex items-center justify-center font-bold text-xs tracking-wider shadow-xs">
-                AM
-              </div>
-              <div className="hidden lg:flex flex-col text-left">
-                <span className="text-xs font-bold text-slate-900 leading-tight">Amina M.</span>
-                <span className="text-[10px] text-emerald-700 font-medium">Enterprise Member</span>
-              </div>
-            </div>
-          </>
-        ) : (
+            <a
+              href="/#how-it-works"
+              className="text-stone-600 hover:text-stone-900 pb-0.5 transition-all"
+            >
+              How it works
+            </a>
+            <Link
+              to="/borrower"
+              className={`transition-all pb-0.5 ${
+                location.pathname === '/borrower'
+                  ? 'text-stone-900 font-semibold border-b-2 border-[#96371A]'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              For businesses
+            </Link>
+            <Link
+              to="/lender"
+              className={`transition-all pb-0.5 ${
+                location.pathname === '/lender'
+                  ? 'text-stone-900 font-semibold border-b-2 border-[#96371A]'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              For investors
+            </Link>
+            <Link
+              to="/manifesto"
+              className={`transition-all pb-0.5 ${
+                location.pathname === '/manifesto'
+                  ? 'text-stone-900 font-semibold border-b-2 border-[#96371A]'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              Docs
+            </Link>
+          </nav>
+        </div>
+
+        {/* Right: Actions */}
+        <div className="flex items-center gap-3 flex-shrink-0">
           <Link
             to="/wizard"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full text-sm font-bold shadow-sm transition"
+            className="text-xs md:text-sm font-medium text-stone-700 bg-white/90 hover:bg-white border border-stone-300 px-3.5 py-1.5 rounded-md transition shadow-2xs"
           >
-            Run AI Demo
+            Run Demo
           </Link>
-        )}
+          <a
+            href="mailto:contact@lenderx.org"
+            className="bg-[#8B3319] hover:bg-[#742B14] text-white text-xs md:text-sm font-medium px-4 py-2 rounded-md transition shadow-xs flex items-center gap-1.5"
+          >
+            <span>Get in touch</span>
+            <span className="text-white/80">→</span>
+          </a>
+        </div>
       </div>
-    </nav>
+
+      {/* Sub-bar for Borrower Portal Navigation when on /borrower */}
+      {isBorrower && (
+        <div className="bg-[#F3EFE6] border-t border-[#E8E2D5] px-4 sm:px-6 py-1.5">
+          <div className="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto">
+            <span className="text-xs font-serif italic text-stone-500 mr-2 whitespace-nowrap">Portal:</span>
+            {borrowerTabs.map(tab => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setSearchParams({ tab: tab.id })}
+                  className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                    isActive
+                      ? 'bg-white text-stone-900 shadow-2xs border border-stone-200 font-semibold'
+                      : 'text-stone-600 hover:text-stone-900 hover:bg-white/50'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
 
