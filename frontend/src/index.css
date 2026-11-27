@@ -14,38 +14,34 @@
   --color-ink-muted: #57534E;
   --color-ink-subtle: #78716C;
 
-  --color-brand-forest: #047857;
-  --color-brand-dark: #0f172a;
-  --color-brand-accent: #059669;
-  --color-brand-charcoal: #1e293b;
-  --color-brand-muted: #64748b;
-  --color-brand-border: #e2e8f0;
-
-  --font-serif-hero: "Instrument Serif", "Newsreader", "Playfair Display", Georgia, serif;
-  --font-editorial: "Instrument Serif", "Newsreader", Georgia, serif;
-  --font-serif: "Instrument Serif", "Newsreader", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", "Newsreader", Georgia, serif;
+  --font-serif-hero: "Lora", "Newsreader", Georgia, serif;
+  --font-editorial: "Lora", "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: #F9F6F0;
   color: #1C1917;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
 }
 
 .font-serif-hero {
   font-family: var(--font-serif-hero);
-  letter-spacing: 0.015em;
+  letter-spacing: -0.015em;
 }
 
 .font-editorial {
   font-family: var(--font-editorial);
-  letter-spacing: 0.02em;
 }
 
 .font-editorial-italic {
   font-family: var(--font-editorial);
   font-style: italic;
-  letter-spacing: 0.02em;
 }

@@ -1,392 +1,249 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Manifesto() {
-  useEffect(() => {
-    // Add font links dynamically
-    const link1 = document.createElement('link');
-    link1.rel = 'preconnect';
-    link1.href = 'https://fonts.googleapis.com';
-    const link2 = document.createElement('link');
-    link2.rel = 'preconnect';
-    link2.href = 'https://fonts.gstatic.com';
-    link2.crossOrigin = 'true';
-    const link3 = document.createElement('link');
-    link3.rel = 'stylesheet';
-    link3.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap';
-    
-    document.head.appendChild(link1);
-    document.head.appendChild(link2);
-    document.head.appendChild(link3);
-    
-    return () => {
-      document.head.removeChild(link1);
-      document.head.removeChild(link2);
-      document.head.removeChild(link3);
-    };
-  }, []);
-
   return (
-    <div className="manifesto-wrapper">
-      <style>{`
-        .manifesto-wrapper {
-            --bg: #F3F2EC;
-            --ink: #161616;
-            --red: #059669;
-            --ash: #9E9B94;
-            --border: 1px solid var(--ink);
-            background-color: var(--bg);
-            color: var(--ink);
-            font-family: 'IBM Plex Mono', monospace;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            width: 100%;
-        }
+    <div className="w-full min-h-screen bg-[#F9F6F0] text-stone-900 font-sans pb-20 selection:bg-[#F3DCD5] selection:text-[#8B3319]">
+      {/* ========================================================================= */}
+      {/* 1. DOCUMENTATION HEADER                                                   */}
+      {/* ========================================================================= */}
+      <section className="pt-14 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[#E8E2D5] bg-[#FDFCF9]">
+        <div className="max-w-4xl mx-auto">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-[1px] w-8 bg-stone-300"></span>
+            <span className="font-serif italic text-stone-600 text-sm md:text-base">
+              System Architecture &amp; Formal Specifications
+            </span>
+            <span className="h-[1px] w-8 bg-stone-300"></span>
+          </div>
 
-        .manifesto-wrapper .theme-dark {
-            --bg: #111111;
-            --ink: #F3F2EC;
-            --border: 1px solid #333333;
-            --ash: #666666;
-            --red: #10b981;
-        }
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-stone-900 leading-[1.15] tracking-tight">
+            Deterministic micro-credit underwriting &amp; <span className="italic text-[#96371A]">capital rails.</span>
+          </h1>
 
-        .manifesto-wrapper .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
-        .manifesto-wrapper .mono { font-family: 'IBM Plex Mono', monospace; }
-        
-        .manifesto-wrapper .violent-heading {
-            font-size: clamp(5rem, 11vw, 15rem);
-            line-height: 0.85;
-            letter-spacing: -0.03em;
-            margin-left: -3vw;
-            margin-bottom: 4rem;
-            text-transform: uppercase;
-            position: relative;
-            z-index: 10;
-        }
+          <p className="text-stone-600 text-base md:text-lg leading-relaxed mt-4 max-w-3xl">
+            A complete technical specification of the LenderX autonomous credit engine, mathematical risk formulas, DynamoDB single-table invariants, and quantitative macroeconomic stress testing models.
+          </p>
 
-        .manifesto-wrapper .dense-body {
-            font-size: 1.15rem;
-            line-height: 1.7;
-            max-width: 62ch;
-            text-align: justify;
-            margin-bottom: 2.5rem;
-        }
-
-        .manifesto-wrapper .manifesto-container {
-            position: relative;
-            width: 100%;
-        }
-
-        .manifesto-wrapper .vertical-ticker {
-            position: fixed;
-            right: 0;
-            top: 0;
-            height: 100vh;
-            width: 40px;
-            border-left: var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            writing-mode: vertical-rl;
-            text-transform: uppercase;
-            font-size: 10px;
-            letter-spacing: 0.2em;
-            color: var(--red);
-            z-index: 100;
-            background-color: transparent;
-            mix-blend-mode: difference;
-        }
-
-        .manifesto-wrapper .act {
-            display: grid;
-            grid-template-columns: 15vw 1fr 40px;
-            min-height: 100vh;
-            border-bottom: var(--border);
-            background-color: var(--bg);
-            color: var(--ink);
-            transition: background-color 0s, color 0s;
-        }
-
-        .manifesto-wrapper .marginalia {
-            border-right: var(--border);
-            padding: 2rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .manifesto-wrapper .huge-number {
-            font-size: clamp(4rem, 8vw, 10rem);
-            line-height: 0.8;
-            color: var(--ash);
-            font-family: 'IBM Plex Mono', monospace;
-        }
-
-        .manifesto-wrapper .footnote {
-            font-size: 10px;
-            text-transform: uppercase;
-            line-height: 1.5;
-            max-width: 20ch;
-        }
-
-        .manifesto-wrapper .math-block {
-            font-size: 10px;
-            color: var(--red);
-            margin-top: 2rem;
-            border: 1px solid var(--red);
-            padding: 1rem;
-            line-height: 1.6;
-        }
-
-        .manifesto-wrapper .core-text {
-            padding: 8rem 6rem;
-            position: relative;
-        }
-
-        .manifesto-wrapper .image-container {
-            width: 100%;
-            max-width: 800px;
-            margin: 5rem 0;
-            position: relative;
-            border: 1px solid var(--ink);
-        }
-
-        .manifesto-wrapper .brutalist-image {
-            width: 100%;
-            display: block;
-            filter: grayscale(100%) contrast(150%) brightness(85%);
-            min-height: 200px;
-            background: var(--ink);
-        }
-
-        .manifesto-wrapper .red-overlay {
-            position: absolute;
-            top: 10%;
-            right: -5%;
-            width: 40%;
-            height: 80%;
-            background-color: var(--red);
-            mix-blend-mode: multiply;
-            z-index: 5;
-        }
-
-        .manifesto-wrapper .red-slash {
-            position: absolute;
-            top: -10%;
-            left: 20%;
-            width: 2px;
-            height: 120%;
-            background-color: var(--red);
-            transform: rotate(15deg);
-        }
-
-        @media (max-width: 900px) {
-            .manifesto-wrapper .act { grid-template-columns: 1fr 40px; display: flex; flex-direction: column; }
-            .manifesto-wrapper .marginalia { border-right: none; border-bottom: var(--border); flex-direction: row; align-items: flex-end; min-height: auto; padding: 2rem; }
-            .manifesto-wrapper .math-block { display: none; }
-            .manifesto-wrapper .vertical-ticker { display: none; }
-            .manifesto-wrapper .violent-heading { margin-left: 0; font-size: 4.5rem; }
-            .manifesto-wrapper .core-text { padding: 4rem 2rem; }
-        }
-      `}</style>
-
-      <div className="manifesto-container">
-        
-        <div className="vertical-ticker">
-            LENDERX [V1.0] — REGENERATIVE ARCHITECTURE
+          <div className="flex flex-wrap items-center gap-4 mt-6 text-xs text-stone-500 font-mono">
+            <span className="bg-white border border-stone-200 px-2.5 py-1 rounded">Version: 2.4.0-OIH</span>
+            <span className="bg-white border border-stone-200 px-2.5 py-1 rounded">Underwriting Latency: 420ms</span>
+            <span className="bg-white border border-stone-200 px-2.5 py-1 rounded">ACID Guarantee: 100% DynamoDB Atomic</span>
+            <span className="bg-white border border-stone-200 px-2.5 py-1 rounded">Python Suite: quantitative_engine</span>
+          </div>
         </div>
+      </section>
 
-        {/* ACT 01: THE DISCONNECT */}
-        <section className="act">
-            <div className="marginalia">
-                <span className="huge-number">01</span>
-                <div>
-                    <p className="footnote" style={{color: 'var(--red)', marginBottom: '1rem'}}>[THE GEOGRAPHY OF RISK]</p>
-                    <p className="footnote ash">THE INFLATION TAX<br/>WHY BANKS CHARGE 40%</p>
-                </div>
-            </div>
-            
-            <div className="core-text">
-                <h1 className="serif violent-heading">THE<br/>DISCONNECT</h1>
-                
-                <p className="serif dense-body">
-                    A small cooperative in Sub-Saharan Africa needs $5,000 for a solar water pump. They have customers. They have revenue. They have a business.
-                </p>
-                <p className="serif dense-body">
-                    But their local bank offers a loan at 40% APR. Why? Because the bank must price in a 20% local currency inflation premium, 10% FX devaluation risk, and 10% operational overhead. The world does not have a shortage of money; it has a shortage of accessible, inflation-resistant credit.
-                </p>
-                <p className="serif dense-body">
-                    Between global capital and local ambition are borders, hyperinflation, broken underwriting, and intermediaries. Capital that costs 5% in New York costs 40% in Nairobi. This is the geography of risk.
-                </p>
-
-                <div className="image-container">
-                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1200" alt="Abstract Network Grid" className="brutalist-image" />
-                    <div className="red-overlay"></div>
-                    <div className="red-slash"></div>
-                </div>
-
-                <h2 className="serif" style={{fontSize: '3.5rem', marginBottom: '1.5rem', lineHeight: '1'}}>BRIDGING THE GAP</h2>
-                <p className="serif dense-body">
-                    If we connect them directly, global capital earns a strong yield, and local borrowers get affordable financing. The solution isn't another local bank. It's an intelligent protocol that connects stable digital money with local financial data and programmable real-world assets.
-                </p>
-            </div>
+      {/* ========================================================================= */}
+      {/* 2. SPECIFICATION CONTENT                                                  */}
+      {/* ========================================================================= */}
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
+        
+        {/* Section 1: The Formal Problem */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[#96371A] font-semibold">SECTION 01</span>
+            <span className="text-stone-300">/</span>
+            <h2 className="font-serif text-2xl text-stone-900 font-medium">The Structural Capital Access Barrier</h2>
+          </div>
+          <p className="text-sm md:text-base text-stone-700 leading-relaxed">
+            Over 400 million micro, small, and medium enterprises (MSMEs) across emerging markets operate in informal or semi-formal cash economies. Traditional commercial banks require audited financial statements, title deeds, or physical chattel collateral. Because small merchants keep transactional records across mobile money ledgers (e.g. M-Pesa, MTN Mobile Money) and hand-written supplier invoices, they are systematically excluded from formal credit markets.
+          </p>
+          <div className="p-4 bg-white rounded-lg border border-stone-200 text-xs text-stone-700 leading-relaxed">
+            <strong>Key Insight:</strong> Informal MSMEs are not fundamentally uncreditworthy; rather, traditional credit scoring models rely on credit bureau histories that do not exist for unbanked operators. LenderX replaces collateral requirements with deterministic behavioral underwriting anchored to verifiable commercial turnover.
+          </div>
         </section>
 
-        {/* ACT 02: THE STABLECOIN ARBITRAGE */}
-        <section className="act theme-dark">
-            <div className="marginalia">
-                <span className="huge-number">02</span>
-                <div>
-                    <p className="footnote" style={{color: 'var(--red)', marginBottom: '1rem'}}>[THE ARBITRAGE]</p>
-                    <p className="footnote ash">STABLECOINS<br/>100% FX ISOLATION</p>
-                </div>
+        {/* Section 2: Mathematical Risk Scoring Model */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[#96371A] font-semibold">SECTION 02</span>
+            <span className="text-stone-300">/</span>
+            <h2 className="font-serif text-2xl text-stone-900 font-medium">Deterministic Underwriting Scoring Model</h2>
+          </div>
+          <p className="text-sm md:text-base text-stone-700 leading-relaxed">
+            LenderX eliminates black-box AI hallucinations by bounding large language model extractions to a deterministic mathematical scoring formula. The composite risk score <code className="font-mono bg-stone-100 px-1 py-0.5 rounded text-xs">S_risk ∈ [0, 100]</code> is strictly evaluated via four parameterized vectors:
+          </p>
+
+          <div className="bg-white p-6 rounded-xl border border-stone-200/90 shadow-2xs font-mono text-xs sm:text-sm text-stone-800 overflow-x-auto">
+            <div className="text-[#96371A] font-semibold mb-2">Mathematical Formulation:</div>
+            <div className="p-3 bg-stone-50 rounded border border-stone-200 leading-relaxed">
+              S_risk = 0.35 · S_turnover + 0.25 · S_margin + 0.20 · S_repayment + 0.20 · S_invariants
             </div>
-            
-            <div className="core-text">
-                <h1 className="serif violent-heading" style={{color: 'var(--ink)'}}>USDC<br/><i style={{color: 'var(--red)'}}>ARBITRAGE</i></h1>
-                
-                <p className="mono dense-body">
-                    We eliminate the 20% inflation tax by denominating the entire credit lifecycle in USDC.
-                </p>
-                <p className="mono dense-body">
-                    When the principal is pegged to the US Dollar via stablecoins, we isolate the loan from regional currency devaluation. The lender provides USDC. The borrower receives capital via mobile money off-ramps (like M-Pesa), and their repayment obligation is mathematically pegged to USDC.
-                </p>
-                
-  <p className="mono dense-body">
-    The result? We don't have to charge an inflation premium. We can offer global lenders a 15% APY and give borrowers a 15-18% APR—literally cutting their cost of capital in half while preserving massive institutional yield.
-                </p>
-            </div>
+            <ul className="mt-4 space-y-2 text-xs text-stone-600 font-sans">
+              <li><strong>S_turnover (35%):</strong> Evaluates 90-day mobile money turnover velocity, consistency, and standard deviation of daily gross receipts.</li>
+              <li><strong>S_margin (25%):</strong> Ratio of verified supplier invoice expenses to gross inflows, confirming positive unit cash generation.</li>
+              <li><strong>S_repayment (20%):</strong> Historical on-time settlement score across prior progressive ladder cycles on the platform.</li>
+              <li><strong>S_invariants (20%):</strong> Verification of KYC national registry matches, trade licenses, and absence of active unencumbered debt.</li>
+            </ul>
+          </div>
         </section>
 
-        {/* ACT 03: RWA AND ENFORCEMENT */}
-        <section className="act">
-            <div className="marginalia">
-                <span className="huge-number">03</span>
-                <div className="math-block">
-                    [RWA_LOCK]<br/>
-                    ASSET = TOKENIZED<br/><br/>
-                    [IoT_PAYG]<br/>
-                    MISSED_PMT → THROTTLE<br/><br/>
-                    [LIQUIDATION]<br/>
-                    CO-OP REPOSSESSES
-                </div>
-            </div>
-            
-            <div className="core-text">
-                <h1 className="serif violent-heading">THE<br/>RWA ENGINE</h1>
-                
-                <p className="serif dense-body">
-    We are not handing out unsecured cash for consumption. We finance productive, revenue-generating Real-World Assets (RWAs) like Solar Microgrids, Loom Machinery, and Agricultural Equipment.
-  </p>
-  
-                
-                <h2 className="mono" style={{margin: '3.5rem 0 1.5rem', color: 'var(--red)', fontSize: '1.5rem'}}>01 // TOKENIZED OWNERSHIP</h2>
-                <p className="serif dense-body">
-                    The physical asset's title is tokenized as an NFT on-chain, held in escrow by our smart contract until fully repaid. The blockchain is the unbreakable ledger of truth.
-                </p>
+        {/* Section 3: The 7-Tier Progressive Ladder Specification */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[#96371A] font-semibold">SECTION 03</span>
+            <span className="text-stone-300">/</span>
+            <h2 className="font-serif text-2xl text-stone-900 font-medium">Progressive Credit Ladder Architecture</h2>
+          </div>
+          <p className="text-sm md:text-base text-stone-700 leading-relaxed">
+            Borrowers enter the platform at Level 1 ($50.00 micro-working-capital). Each on-time completed repayment advances the borrower to the subsequent tier, unlocking progressively higher limits and longer tenors.
+          </p>
 
-                <h2 className="mono" style={{margin: '3.5rem 0 1.5rem', color: 'var(--red)', fontSize: '1.5rem'}}>02 // IoT LOCKOUTS & PAYG</h2>
-                <p className="serif dense-body">
-                    For hardware like solar pumps, we leverage Pay-As-You-Go (PAYG) IoT integrations. If a borrower defaults, the smart contract automatically throttles the asset's functionality. Because the borrower relies on the asset for daily revenue, there is massive inherent incentive to prioritize repayments. (GSMA reports show this model virtually eliminates structural default).
-                </p>
-            </div>
+          <div className="bg-white rounded-xl border border-stone-200/90 shadow-2xs overflow-hidden">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-stone-200 bg-[#FDFCF9] text-stone-600 font-medium">
+                  <th className="py-3 px-4">Tier</th>
+                  <th className="py-3 px-4">Classification</th>
+                  <th className="py-3 px-4">Credit Ceiling</th>
+                  <th className="py-3 px-4">Maximum Tenor</th>
+                  <th className="py-3 px-4">Advancement Rule</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100 text-stone-800">
+                <tr>
+                  <td className="py-2.5 px-4 font-mono font-medium">Level 1</td>
+                  <td className="py-2.5 px-4">Entry Micro</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold">$50.00</td>
+                  <td className="py-2.5 px-4">30 Days</td>
+                  <td className="py-2.5 px-4 text-stone-600">KYC verification + 1 trade receipt</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-4 font-mono font-medium">Level 2</td>
+                  <td className="py-2.5 px-4">Merchant Growth</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold">$150.00</td>
+                  <td className="py-2.5 px-4">45 Days</td>
+                  <td className="py-2.5 px-4 text-stone-600">1 completed Level 1 cycle</td>
+                </tr>
+                <tr className="bg-[#FBF0EB]/60">
+                  <td className="py-2.5 px-4 font-mono font-medium text-[#96371A]">Level 3</td>
+                  <td className="py-2.5 px-4 font-semibold text-stone-900">Enterprise Merchant</td>
+                  <td className="py-2.5 px-4 font-mono font-bold text-[#96371A]">$350.00</td>
+                  <td className="py-2.5 px-4">60 Days</td>
+                  <td className="py-2.5 px-4 text-stone-600">2 on-time completed cycles</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-4 font-mono font-medium">Level 4</td>
+                  <td className="py-2.5 px-4">Commercial Expansion</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold">$750.00</td>
+                  <td className="py-2.5 px-4">90 Days</td>
+                  <td className="py-2.5 px-4 text-stone-600">3 on-time completed cycles</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-4 font-mono font-medium">Level 5</td>
+                  <td className="py-2.5 px-4">Regional Trader</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold">$1,500.00</td>
+                  <td className="py-2.5 px-4">120 Days</td>
+                  <td className="py-2.5 px-4 text-stone-600">5 on-time completed cycles</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-4 font-mono font-medium">Level 6</td>
+                  <td className="py-2.5 px-4">Cooperative Leader</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold">$3,000.00</td>
+                  <td className="py-2.5 px-4">180 Days</td>
+                  <td className="py-2.5 px-4 text-stone-600">7 on-time completed cycles</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-4 font-mono font-medium">Level 7</td>
+                  <td className="py-2.5 px-4">Sovereign Enterprise</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold">$5,000.00</td>
+                  <td className="py-2.5 px-4">365 Days</td>
+                  <td className="py-2.5 px-4 text-stone-600">10 on-time completed cycles</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-stone-500 italic">
+            Penalty Rule: Any loan past due by &gt;15 days incurs a strict 2-tier demotion. A loan past due by &gt;30 days is transitioned to default and absorbed by the CECL loss buffer.
+          </p>
         </section>
 
-        {/* ACT 04: RISK REDUCTION TRIFECTA */}
-        <section className="act theme-dark">
-            <div className="marginalia">
-                <span className="huge-number">04</span>
-                <div>
-                    <p className="footnote" style={{color: 'var(--red)', marginBottom: '1rem'}}>[RISK REDUCTION]</p>
-                    <p className="footnote ash">AI UNDERWRITING<br/>SOCIAL COLLATERAL</p>
-                </div>
-            </div>
-            
-            <div className="core-text">
-                <h1 className="serif violent-heading" style={{color: 'var(--ink)'}}>RISK<br/><i style={{color: 'var(--red)'}}>MITIGATION</i></h1>
-                
-                <p className="mono dense-body">
-                    FICO scores don't exist here. Instead, we deploy a massive Risk Reduction Trifecta to protect lender capital.
-                </p>
+        {/* Section 4: DynamoDB Invariants & Integer-Cent Precision */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[#96371A] font-semibold">SECTION 04</span>
+            <span className="text-stone-300">/</span>
+            <h2 className="font-serif text-2xl text-stone-900 font-medium">Database Invariants &amp; Financial Precision</h2>
+          </div>
+          <p className="text-sm md:text-base text-stone-700 leading-relaxed">
+            Financial state machines cannot tolerate eventual consistency bugs, race conditions, or floating point rounding errors. LenderX guarantees strict correctness through three verifiable architectural invariants:
+          </p>
 
-                
-  <h2 className="mono" style={{margin: '3.5rem 0 1.5rem', color: 'var(--red)', fontSize: '1.5rem'}}>01 // AI CASH-FLOW UNDERWRITING</h2>
-                <p className="mono dense-body">
-                    We ingest raw, alternative financial data (M-Pesa transaction histories, digital receipts) using OpenAI. We underwrite based on actual daily cash velocity and volatility, outputting a highly deterministic risk score. 
-                </p>
-
-                <h2 className="mono" style={{margin: '3.5rem 0 1.5rem', color: 'var(--red)', fontSize: '1.5rem'}}>02 // SOCIAL COLLATERAL (GRAMEEN MODEL)</h2>
-                <p className="mono dense-body">
-                    We lend through verified local cooperatives. If one member defaults, the cooperative's on-chain credit score drops, increasing borrowing costs for the whole village. This harnesses the Nobel-winning Grameen Bank joint-liability model, where peer-pressure yields 98%+ repayment rates.
-                </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white p-5 rounded-lg border border-stone-200">
+              <span className="font-mono text-xs text-[#96371A] font-bold block mb-1">INVARIANT INV-S1</span>
+              <h3 className="font-serif text-lg text-stone-900 font-medium mb-2">Single Active Loan</h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                A borrower cannot open a second loan while an existing facility has a non-zero balance. Enforced via DynamoDB condition expressions: <code className="font-mono bg-stone-100 text-[11px] p-0.5 rounded">attribute_not_exists(active_loan_id)</code>.
+              </p>
             </div>
+
+            <div className="bg-white p-5 rounded-lg border border-stone-200">
+              <span className="font-mono text-xs text-[#96371A] font-bold block mb-1">INVARIANT INV-S2</span>
+              <h3 className="font-serif text-lg text-stone-900 font-medium mb-2">Atomic Syndication</h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Investor commitments execute via <code className="font-mono bg-stone-100 text-[11px] p-0.5 rounded">TransactWriteItems</code>, locking the loan facility and updating investor ledgers in an all-or-nothing transaction.
+              </p>
+            </div>
+
+            <div className="bg-white p-5 rounded-lg border border-stone-200">
+              <span className="font-mono text-xs text-[#96371A] font-bold block mb-1">INVARIANT INV-S3</span>
+              <h3 className="font-serif text-lg text-stone-900 font-medium mb-2">Integer-Cent Arithmetic</h3>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Zero IEEE 754 floating point arithmetic in ledger calculations. All balances, installments, and interest tranches are stored and calculated strictly as signed 64-bit integer cents.
+              </p>
+            </div>
+          </div>
         </section>
 
-        {/* ACT 05: AWS ARCHITECTURE */}
-        <section className="act">
-            <div className="marginalia">
-                <span className="huge-number">05</span>
-                <div className="math-block">
-                    [GATEWAY] → [LAMBDA]<br/><br/>
-                    [STEP_FUNCTIONS] → [DYNAMODB]<br/><br/>
-                    [COGNITO_AUTH]
-                </div>
+        {/* Section 5: Quantitative Engine & Macro Stress Testing */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-[#96371A] font-semibold">SECTION 05</span>
+            <span className="text-stone-300">/</span>
+            <h2 className="font-serif text-2xl text-stone-900 font-medium">Quantitative Mathematical Simulation Engine</h2>
+          </div>
+          <p className="text-sm md:text-base text-stone-700 leading-relaxed">
+            The platform includes an industrial quantitative risk modeling package in Python (<code className="font-mono bg-stone-100 px-1 py-0.5 rounded text-xs">quantitative_engine</code>) to certify credit portfolio resilience under severe macroeconomic distress:
+          </p>
+
+          <div className="space-y-3 text-xs sm:text-sm text-stone-700">
+            <div className="bg-white p-4 rounded-lg border border-stone-200">
+              <strong>1. Discrete-Time Markov Chain (DTMC):</strong> Models transition probability matrix across all 7 tiers plus Default (absorbing state) with empirical ergodic convergence verification.
             </div>
-            
-            <div className="core-text">
-                <h1 className="serif violent-heading">AWS<br/>CLOUD</h1>
-                
-                <p className="serif dense-body">
-                    Our infrastructure is completely serverless, scalable, and enterprise-grade. LenderX runs on a robust AWS stack designed for high throughput and zero-downtime ledger tracking.
-                </p>
-
-                <div className="image-container">
-                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200" alt="Cloud Architecture" className="brutalist-image" />
-                    <div className="red-overlay" style={{right: 'auto', left: '-5%', height: '60%', top: '20%'}}></div>
-                    <div className="red-slash" style={{left: '80%'}}></div>
-                </div>
-                
-                <h2 className="mono" style={{margin: '3.5rem 0 1.5rem', color: 'var(--red)', fontSize: '1.5rem'}}>API GATEWAY & LAMBDA</h2>
-                <p className="serif dense-body">
-                    Every mobile money interaction, loan application, and smart-contract settlement is orchestrated through high-concurrency AWS Lambda functions exposed via API Gateway. Zero idle servers.
-                </p>
-
-                <h2 className="mono" style={{margin: '3.5rem 0 1.5rem', color: 'var(--red)', fontSize: '1.5rem'}}>DYNAMODB & STEP FUNCTIONS</h2>
-                <p className="serif dense-body">
-                    AWS Step Functions manage the complex state machine of loan origination—from AI document parsing to final on-chain approval. DynamoDB serves as our lightning-fast off-chain shadow ledger.
-                </p>
-
-                <h2 className="mono" style={{margin: '3.5rem 0 1.5rem', color: 'var(--red)', fontSize: '1.5rem'}}>COGNITO & S3</h2>
-                <p className="serif dense-body">
-                    AWS Cognito handles JWT authentication for thousands of institutional lenders and borrowers, while S3 provides WORM (Write Once Read Many) compliant storage for verified KYC and KYC documents.
-                </p>
+            <div className="bg-white p-4 rounded-lg border border-stone-200">
+              <strong>2. Structural Default Boundary:</strong> Calculates Merton distance-to-default and Black-Cox first-passage times given seasonal agricultural volatility.
             </div>
+            <div className="bg-white p-4 rounded-lg border border-stone-200">
+              <strong>3. 50,000-Scenario Copula Monte Carlo:</strong> Simulates systemic macroeconomic credit contraction (Z = -2.0) using Gaussian vs. Student-t heavy-tail copulas to calibrate CECL loan loss reserves.
+            </div>
+          </div>
+
+          <div className="bg-[#1C1917] text-stone-300 font-mono p-4 rounded-lg text-xs">
+            <div className="text-stone-500 mb-1"># Execute full simulation suite in terminal:</div>
+            <div>$ python3 -m quantitative_engine.run_full_simulation</div>
+          </div>
         </section>
 
-        {/* ACT 06: GLOBAL IMPACT */}
-        <section className="act theme-dark">
-            <div className="marginalia" style={{borderRight: 'none'}}>
-                <span className="huge-number">06</span>
-                <p className="footnote" style={{color: 'var(--red)'}}>[TAM: $5.2 TRILLION]</p>
-            </div>
-            
-            <div className="core-text">
-                <h1 className="serif violent-heading" style={{color: 'var(--red)'}}>GLOBAL<br/>VELOCITY</h1>
-                
-                <p className="mono dense-body">
-                    The World Bank identifies a $5.2 Trillion global credit gap for MSMEs in emerging markets. Traditional finance mathematically cannot solve this due to human overhead.
-                </p>
-                <p className="mono dense-body">
-                    We are building the autonomous infrastructure underneath global credit. Capital already exists. Opportunity already exists. We are simply building the immutable bridge.
-                </p>
-                
-  <p className="serif dense-body" style={{fontSize: '3rem', lineHeight: '1.1', marginTop: '6rem', color: 'var(--ink)'}}>
-                    LenderX.<br/>Capital that regenerates<br/>human dignity.
-                </p>
-            </div>
+        {/* Section 6: Navigation / Links */}
+        <section className="pt-8 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
+          <Link
+            to="/wizard"
+            className="bg-[#8B3319] hover:bg-[#742B14] text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-md transition shadow-xs"
+          >
+            Run Autonomous Underwriting Demo →
+          </Link>
+          <div className="flex items-center gap-4 text-xs font-medium text-stone-600">
+            <Link to="/borrower" className="hover:text-stone-900">For Businesses Dashboard</Link>
+            <span>·</span>
+            <Link to="/lender" className="hover:text-stone-900">For Investors Marketplace</Link>
+            <span>·</span>
+            <Link to="/" className="hover:text-stone-900">Home Platform</Link>
+          </div>
         </section>
-
-      </div>
+      </main>
     </div>
   );
 }
