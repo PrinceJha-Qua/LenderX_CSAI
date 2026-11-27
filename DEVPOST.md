@@ -1,130 +1,113 @@
-# LenderX — Devpost Submission Package
-**Hackathon:** Open Innovation Hackathon (An Open Platform for Ideas, Creativity and Innovation)  
-**Theme:** Open Innovation · Boundary-Pushing AI & Quantitative Capital Infrastructure  
-**Project Repository:** `LenderX_OIH`
+# LenderX — Open Innovation Hackathon Submission Package
+
+**Hackathon:** Open Innovation Hackathon  
+**Repository:** `LenderX_OIH`  
+**Language Standard:** ASD-STE100 (Simplified Technical English)
 
 ---
 
 ## 1. Project Title
 
-**LenderX: Autonomous AI Micro-Credit & Regenerative Capital Platform**  
-*Sub-title / Tagline:* An open, serverless micro-credit infrastructure bridging low-yield global liquidity with excluded emerging-market MSMEs through OCR telemetry, deterministic AI underwriting, and dynamic credit ladders.
+**LenderX: Lower-Cost Business Loans Powered by Global USDC Pools**
+
+*Subtitle:* LenderX connects savers in low-interest countries to small businesses in high-interest countries. We use document OCR, rule-based math scoring, and low-fee USDC transfers to fund small shops in under one second.
 
 ---
 
-## 2. Project Description
+## 2. Project Story (Copy-Paste Ready for Devpost)
 
-### What the Project is Designed to Accomplish
-LenderX is designed to dismantle one of the largest structural economic bottlenecks on earth: the **\$5.2 Trillion micro, small, and medium enterprise (MSME) financing deficit** in emerging markets. It automates uncollateralized micro-lending ($50 to $5,000) for informal merchants, smallholder farmers, and local community builders, providing sub-second risk underwriting and transparent syndicate funding without human bias, weeks of loan committee delays, or predatory interest rates.
+### How We Build Growth in the World
+Over 400 million small businesses around the world run on cash and mobile money. These shops bake bread, mill grain, pump farm water, and supply local food markets. They make money every day and pay their suppliers on time.
 
-### Which Problem, Requirement, or Opportunity It Addresses
-1. **The Credit Bureau Blindspot:** Over 70% of micro-enterprises in developing regions operate informally without audited accounts, tax filings, or traditional credit bureau scores (e.g., FICO).
-2. **Predatory Moneylending Traps:** Denied by formal banks, urgent working capital for seasonal seeds, agricultural fertilizer, or shop restocking is borrowed from informal moneylenders charging **40% to 120% APR**, locking entrepreneurs into cyclical debt.
-3. **The Micro-Loan Cost Paradox:** For legacy financial institutions, the compliance and administrative cost of underwriting a \$150 loan is identical to a \$50,000 corporate facility (\$100+ per file). This makes small-ticket lending fundamentally uneconomic for traditional banks.
-4. **Global Capital Misallocation:** Trillions of dollars in mature economies sit parked in negative or sub-5% real-yield sovereign assets, seeking uncorrelated, impactful yield.
+Yet banks turn them down because they do not have formal tax audits, land titles, or credit bureau scores. When a baker in Nairobi needs $250 to buy bulk flour, local banks reject her. Informal moneylenders charge 28% to 60% interest or more. High loan costs eat her profits and stop her shop from growing.
 
-### Why We Decided to Develop This Idea
-Conventional hackathon fintech projects either build another crypto exchange or create a simple chatbot that gives financial tips. We wanted to tackle a hard, messy, multi-disciplinary engineering challenge: **How do you make micro-ticket lending financially solvent, mathematically sound, and computationally autonomous at zero marginal cost?** 
+At the same time, millions of people in the US and Europe keep savings in banks that pay 1% to 4% interest. They want fair returns and want their money to build useful things.
 
-By leveraging open innovation principles—combining computer vision, generative AI feature extraction, deterministic finite-state automata, and Wall Street-grade quantitative risk modeling—we set out to prove that smallholder entrepreneurs can be underwritten safely in sub-second latency for fractions of a penny.
+**LenderX connects these two worlds.** Savers in low-interest regions pool digital dollars (**USDC**) together. Our platform checks mobile money receipts and supplier bills from small shops in high-interest countries. When a shop passes our math check, the pool sends USDC across borders in seconds for pennies.
 
-### Who Benefits from Using the Solution
-- **Informal Merchants & MSMEs:** Access to fair, non-predatory working capital in under 5 minutes based on their actual commercial activity (M-Pesa logs, harvest receipts, POS tickets) rather than credit scores.
-- **Smallholder Farmers & Agricultural Collectives:** Instant financing for seasonal inputs (fertilizer, seeds, solar irrigation) with flexible repayment synchronized to harvest cycles.
-- **Global Impact Investors & Syndicate Lenders:** Diversified exposure to high-velocity emerging-market credit portfolios yielding 8%–12% APY backed by transparent, on-chain verifiable audit ledgers and dynamic loss reserves.
-
-### What Makes Our Approach Distinctive
-Most modern AI projects suffer from a catastrophic flaw in finance: **they let the LLM make high-stakes decisions.** LLMs hallucinate numbers, fail at edge-case arithmetic, and can be prompt-injected into approving bad loans.
-
-LenderX invents the **"AI-Advisory, Math-Decisional"** paradigm:
-- **AI is strictly perceptual/advisory:** AWS Textract OCR and Amazon Bedrock (`amazon.nova-micro-v1:0` / Claude 3) parse noisy, handwritten, non-standard documents into structured JSON features bounded by strict Zod schemas. The AI never approves loans, never computes credit limits, and never touches balances.
-- **Mathematics is strictly decisional:** A pure TypeScript mathematical scoring engine evaluates a normalized 7-factor risk formulation ($S_{\text{risk}} \in [0, 100]$).
-- **The 7-Tier Progressive Credit Ladder:** Borrowers start at a safe \$50 entry tier and unlock larger limits (up to \$5,000) purely through consecutive on-time repayments. Defaulting demotes the borrower by 2 tiers, creating self-enforcing behavioral repayment discipline without physical collateral.
-
-### Primary Functionalities & How It Works
-1. **Document Telemetry Pipeline:** A merchant uploads photos of receipts, mobile money statements, or harvest manifests to Amazon S3. AWS Textract extracts OCR text and key-value tables.
-2. **Generative Feature Synthesis:** Amazon Bedrock standardizes revenue velocity, cash flow volatility, and transaction density into verified numeric features.
-3. **Deterministic Scoring Engine:** Evaluates $S_{\text{risk}} = 100 \times \sum_{i=1}^{7} w_i \cdot \phi_i(x_i)$. Requests with $S_{\text{risk}} \ge 60$ that satisfy single active loan invariants and credit ladder bounds transition to `APPROVED`.
-4. **Double-Entry Atomic Ledger:** Amazon DynamoDB executes disbursements and repayments via `TransactWriteItems` with integer-cent accuracy, guaranteeing zero double-spending or race conditions.
-5. **Autonomous Lifecycle Surveillance:** AWS Step Functions triggers post-disbursement timers, autonomously auditing repayment compliance upon term maturity.
-6. **Unified Dual-Portal Interface:** Seamless experiences for Borrowers (loan tracking, credit ladder tier progress, one-click repayment) and Lenders (syndicate funding, portfolio health, expected IRR yields).
-
-### Technologies, Tools, Platforms & Methodologies
-- **Frontend Layer:** React 19, Vite, Tailwind CSS v4, Lucide Icons, Framer Motion.
-- **Serverless Compute:** TypeScript on Node.js 24, AWS Lambda, Amazon API Gateway.
-- **Data & State Management:** Amazon DynamoDB (Single-Table Design, ACID `TransactWriteItems`), Amazon S3 with lifecycle TTL.
-- **Artificial Intelligence:** AWS Textract (Document OCR) + Amazon Bedrock Converse API (`amazon.nova-micro-v1:0` / Claude 3).
-- **Process Orchestration:** AWS Step Functions State Machines.
-- **Infrastructure as Code:** AWS Cloud Development Kit (CDK v2) in TypeScript.
-- **Quantitative Modeling Suite:** Python 3, NumPy, SciPy (Discrete-Time Markov Chains, Merton/Black-Cox structural default, Vasicek ASRF, Student-t Copula Monte Carlo, CECL/IFRS 9 dynamic loss reserves).
-- **Architecture Methodology:** Clean Architecture (Domain, Application, Infrastructure, Handlers) with 100% pure domain isolation.
+- **Small shops grow faster:** Shops keep their profits, buy supplies in bulk, hire more staff, and lower food prices for their communities.
+- **Savers earn fair returns:** Pool members earn an 8.4% target yearly return backed by tested business cash flow and a safety reserve fund.
+- **Money moves without waste:** Replacing slow, costly bank wires with USDC lets even a $50 starter loan work cleanly.
 
 ---
 
-## 3. Working Demonstration
+### What Our Innovations Are
 
-The LenderX prototype is fully operational and includes:
-- **Interactive Web Portals:**
-  - `http://localhost:5173/` — Public Landing Page with interactive economic thesis & IRR calculator.
-  - `http://localhost:5173/borrower` — Borrower Enterprise Portal showing Level 3 Verified Status, credit facilities, and instant repayment.
-  - `http://localhost:5173/wizard` — 4-Step Autonomous Underwriting Wizard with live OCR extraction, Bedrock feature synthesis, and scoring animation.
-  - `http://localhost:5173/lender` — Lender Harvest Dashboard with real-time portfolio analytics, one-click syndicate funding, and verified impact ledger.
-  - `http://localhost:5173/manifesto` — The philosophy of algorithmic micro-capital arbitrage.
-- **Offline / Standalone Resilience:** The frontend includes built-in fallback state machines ensuring all underwriting, funding, and repayment interactions run seamlessly during evaluation and video recording.
+#### 1. AI Reads Documents, Strict Math Makes Decisions
+Many AI finance tools let a language model decide who gets money. Language models can guess wrong numbers or accept unsafe prompts.
+
+LenderX separates reading from deciding:
+- **AI only reads:** AWS Textract reads text and tables from mobile money PDFs and paper supplier receipts. Amazon Bedrock pulls key numbers (monthly sales, daily changes, supplier costs) into strict Zod data schemas. AI never approves loans and never edits account balances.
+- **Math makes every decision:** A pure TypeScript scoring engine calculates the loan score (`S_risk` from 0 to 100). A shop passes only when its score is 60 or higher, its request fits its loan level, and it holds zero unpaid loans.
+
+#### 2. Cross-Border USDC Interest-Rate Bridge
+Traditional bank wire transfers cost up to 7% and take 3 to 5 days. High wire fees make a $50 or $250 cross-border loan impossible. By pooling **USDC** (digital dollars pegged 1:1 to USD), savers in the US and Europe fund working capital in Kenya or Rwanda in seconds at near-zero transfer cost.
+
+#### 3. Seven-Level Loan Limit Ladder (Zero Property Deposit)
+New borrowers do not pledge houses or land. They start at **Level 1 ($50.00)** after verifying their ID and one shop receipt. Every loan they pay back on time moves their account up one level:
+- Level 1: $50.00 -> Level 2: $150.00 -> Level 3: $350.00 -> Level 4: $750.00 -> Level 5: $1,500.00 -> Level 6: $3,000.00 -> Level 7: $5,000.00.
+- If a borrower misses a payment by more than 15 days, their account drops 2 levels. This rule aligns borrower rewards with on-time repayment.
+
+#### 4. All-or-Nothing Database Locks and Exact Cent Math
+Financial ledgers cannot tolerate rounding errors or race conditions:
+- **Exact cent arithmetic:** Every balance, loan fee, and repayment uses whole integer cents. Zero floating-point math exists in our ledger.
+- **One active loan rule (`INV-S1`):** A borrower cannot open a second loan while an active balance exists.
+- **Atomic funding locks (`INV-S2`):** DynamoDB `TransactWriteItems` locks the loan state and updates the pool balance in one safe step so two investors cannot fund the same loan twice.
+
+#### 5. 50,000-Scenario Economic Stress Simulator
+Behind the web app runs a Python quantitative risk package (`quantitative_engine`). It models how borrowers move across the 7 loan levels with Markov Chains, checks structural default thresholds, and runs **50,000 Copula Monte Carlo downturn tests** (`Z = -2.0`) to size our safety backup fund.
 
 ---
 
-## 4. Source Code and Development Files
-
-- **Public Repository:** [`LenderX_OIH`](file:///home/feanor/Projects/LenderX_OIH)
-- **Architecture Specifications:** [`docs/`](file:///home/feanor/Projects/LenderX_OIH/docs) (ADRs 001–008, Domain Model, Engineering Contracts)
-- **Quantitative Simulation Engine:** [`quantitative_engine/`](file:///home/feanor/Projects/LenderX_OIH/quantitative_engine)
-- **Unit Test Suite:** [`tests/unit/`](file:///home/feanor/Projects/LenderX_OIH/tests/unit) (12 test suites, 45 tests passing)
-- **Security & Privacy Hygiene:** Zero API keys, secrets, or credentials committed. Uses environment variable abstraction and AWS IAM role least-privilege configurations.
+### How It Works
+1. **Pool USDC:** Investors in low-interest regions add USDC to a shared lending pool (`GET /lender/LEND-123`).
+2. **Upload Sales Proof:** A business owner uploads an M-Pesa statement or supplier invoice (`/wizard`).
+3. **Read and Score:** AWS Textract and Amazon Bedrock parse sales speed and profit margins. The TypeScript engine scores the request in ~420 ms.
+4. **Fund with USDC:** Approved loans appear in the Investor Pool (`/lender`). One click executes an atomic funding commit (`POST /loans/fund`).
+5. **Repay and Level Up:** When the business pays back the balance (`POST /loans/repay`), the system updates the ledger and unlocks the next loan limit level automatically (`/borrower`).
 
 ---
 
-## 5. Project Demonstration Video Script (3 Minutes)
+### How We Built It
+- **Frontend:** React 19, Vite, Tailwind CSS v4 (`Plus Jakarta Sans` + `JetBrains Mono`), ASD-STE100 plain-language UI.
+- **Backend Services:** TypeScript on Node.js (`CreateLoanService`, `UnderwriteLoanService`, `FundLoanService`, `RepayLoanService`), strict Zod validation, Clean Architecture domain isolation.
+- **Cloud Architecture (AWS CDK v2):** API Gateway, AWS Lambda, Amazon DynamoDB (Single-Table ACID), AWS Textract, Amazon Bedrock, Amazon S3, AWS Step Functions.
+- **Quantitative Stress Suite:** Python 3, NumPy, SciPy (`quantitative_engine`).
 
-| Timestamp | Screen / Section | Narration & Key Action |
+---
+
+### Challenges We Solved
+1. **Removing AI Guesswork in Underwriting:** Confined generative AI strictly behind Zod schemas so deterministic math holds 100% control over credit approvals.
+2. **Preventing Double-Funding Race Conditions:** Used atomic transaction commits (`TransactWriteItems` in DynamoDB and atomic lock verification in the local server) plus UUID `idempotencyKey` validation.
+3. **Making Small Loans Profitable:** Replaced $100 manual bank file reviews and costly international bank wires with sub-second serverless scoring and low-fee USDC rails.
+
+---
+
+### What We Are Proud Of
+- **45 Passing Unit Tests Across 12 Suites:** Full test coverage of loan state transitions, credit limit calculations, invariant locks, and scoring math.
+- **Live Local Backend & Realistic Demo Assets:** Connected the frontend to a live TypeScript API server (`localhost:4000`) running real domain services, plus realistic M-Pesa PDF, CSV, and supplier invoice JPG test files (`demo_docs/`).
+- **Clear, Plain-English Design:** Eliminated complex banking jargon using ASD-STE100 so every user and judge can understand the platform in seconds.
+
+---
+
+### What Is Next
+- Connect direct M-Pesa Daraja and MTN Mobile Money webhooks for automatic daily sales syncing.
+- Deploy programmable on-chain USDC smart-contract pools for verifiable pool shares.
+- Add satellite rainfall checks to pause repayment timers automatically during severe crop droughts.
+
+---
+
+## 3. Three-Minute Demo Video Script
+
+| Time | Page | What to Show and Say |
 |---|---|---|
-| **0:00 - 0:40** | **Hero Landing Page** (`/`) | *"Welcome to LenderX. Over 70% of emerging-market small businesses are excluded from formal banking because they lack traditional credit scores. When they need $150 to buy seeds or restock shelves, local moneylenders charge them 80% APR. Traditional banks can't help because manual underwriting costs $100 per file. LenderX solves this through autonomous, serverless micro-credit infrastructure."* |
-| **0:40 - 1:25** | **AI Underwriting Wizard** (`/wizard`) | *Navigate to `/wizard` and request \$750 for Commercial Solar Microgrid. Upload an informal statement.*<br/>*"Watch our non-bypassable pipeline: AWS Textract extracts OCR text. Amazon Bedrock extracts cash-flow features into strict Zod schemas. Crucially, Bedrock is advisory only—our pure TypeScript mathematical engine computes risk score 94/100, enforces Level 3 credit ladder limits, and executes atomic state persistence in DynamoDB in under 500ms."* |
-| **1:25 - 2:05** | **Borrower Portal** (`/borrower`) | *Show Amina's dashboard. Point to Level 3 Verified status ($350 limit). Click "Repay Facility".*<br/>*"Repayment executes atomically. Notice the behavioral gamification: Amina immediately levels up to Tier 4 with a $750 limit. No physical collateral required—the credit ladder aligns borrower incentives with on-time repayment."* |
-| **2:05 - 2:35** | **Lender Harvest** (`/lender`) | *Switch to `/lender`. Show portfolio yields and click "Fund Loan".*<br/>*"Global lenders can syndicate capital into verified real-world facilities across Africa and Southeast Asia, earning 8.4% APY backed by transparent, on-chain audit ledgers and dynamic CECL reserves."* |
-| **2:35 - 3:00** | **Quantitative Engine** (Terminal) | *Run `python3 -m quantitative_engine.run_full_simulation`.*<br/>*"Behind the UI sits a comprehensive quantitative risk suite: Discrete-Time Markov Chains, Merton/Black-Cox structural default models, and a 50,000-scenario Copula Monte Carlo simulation stress-testing portfolio survival under severe recessions. LenderX brings open innovation and mathematical certainty to global financial inclusion."* |
+| **0:00 - 0:45** | **Home** (`http://localhost:5173/`) | Show the headline and the cross-border USDC bridge section.<br>*"Small shops in growing markets pay 28% to 60% loan interest because banks reject their paper receipts. Meanwhile, savers in the US and Europe earn low bank interest. LenderX pools USDC from low-rate regions and sends loans to checked businesses for pennies."*<br>Drag the **Test Sales Changes** slider in the interactive workbench to show the math score change live, then click **Test Full Payment (250.00 USDC)** to show Level 4 unlock. |
+| **0:45 - 1:30** | **Try Loan Demo** (`/wizard`) | Enter `$350` for shop stock. On Step 2, upload `kibera_bakery_mpesa_statement.pdf` (from `demo_docs/`). Click **Start Score Check**.<br>*"Watch the live trace: AI reads the M-Pesa statement into clean numbers, and our TypeScript math engine verifies the rules and calculates the score without letting AI guess loan limits."* |
+| **1:30 - 2:10** | **For Businesses** (`/borrower`) | Show Amina M.'s Level 3 account (`$120.00` owed, `$350.00` limit). Try clicking **Ask for $250.00** first to prove the local backend enforces the **1 active loan rule** (`409 Conflict`). Next, click **Pay Full Balance ($120.00)**.<br>*"Payment completes safely, her past loans table updates, and her account moves up to Level 4 ($750 limit) with zero property deposit."* |
+| **2:10 - 2:35** | **For Investors** (`/lender`) | Switch to the Investor Pool (`US-EU-USDC-01`). Click **Fund $250** on a verified shop.<br>*"USDC commits in one atomic step, updating total lent capital immediately."* |
+| **2:35 - 3:00** | **Stress Test** (Terminal) | Run `python3 -m quantitative_engine.run_full_simulation` and `npm run test:unit`.<br>*"45 domain unit tests pass, and 50,000 simulated recession scenarios size our safety backup fund. LenderX brings clear math and global capital together to grow small businesses."* |
 
 ---
 
-## 6. Team Information
-
-- **Feanor** — Full-Stack Architecture, Serverless Cloud Infrastructure (CDK v2), TypeScript Domain Modeling, Quantitative Python Simulation Engine.
-- **Team LenderX** — UX/UI Design, Behavioral Credit Ladder Modeling, and Impact Economics.
-
----
-
-## 7. Originality and Ownership
-
-### Genuine Independent Effort
-All business logic, multi-factor scoring formulas, 7-tier credit ladder state machines, AWS Lambda handlers, CDK infrastructure definitions, React/Tailwind frontend interfaces, and quantitative Python simulations were designed and developed specifically for the LenderX platform.
-
-### Transparent Foundation & Third-Party Tool Disclosure
-- **Open-Source Libraries:** React 19, Vite, Tailwind CSS v4, Lucide Icons, Framer Motion, Jest, ts-jest, Zod.
-- **Cloud Infrastructure & AI APIs:** Amazon Web Services (AWS Lambda, Amazon DynamoDB, AWS Textract, Amazon Bedrock, Amazon S3, AWS Step Functions, Amazon Cognito).
-- **Mathematical Frameworks:** NumPy and SciPy used for numerical matrix exponentiation, multivariate distributions, and Copula Monte Carlo sampling.
-- **Separation of Work:** The quantitative formulas (Vasicek ASRF, Black-Cox first passage, DTMC transition matrices) reference established financial risk literature, adapted here for the first time into a serverless micro-credit execution pipeline.
-
----
-
-## 8. Final Submission Checklist
-
-- [x] **Project Title:** Clear, distinctive, and descriptive (*LenderX: Autonomous AI Micro-Credit & Regenerative Capital Platform*).
-- [x] **Comprehensive Project Description:** Complete breakdown of problem, solution, architecture, and technology.
-- [x] **Problem / Opportunity:** Explicit analysis of the \$5.2T unbanked MSME gap and predatory lending crisis.
-- [x] **Proposed Solution:** Detailed explanation of the "AI-Advisory, Math-Decisional" architecture.
-- [x] **List of Features & Functionalities:** Document telemetry, Bedrock extraction, deterministic scoring, 7-tier ladder, atomic transactions, Step Functions watchdog.
-- [x] **Relevant Technologies Used:** React 19, TypeScript, AWS Serverless, Amazon Bedrock, AWS Textract, DynamoDB, Python 3, NumPy/SciPy.
-- [x] **Working Demonstration:** Interactive web app at `localhost:5173` with offline fallback resilience.
-- [x] **Source Code Repository:** Clean Git repository [`LenderX_OIH`](file:///home/feanor/Projects/LenderX_OIH) with comprehensive documentation and zero secret leaks.
-- [x] **Demonstration Video Script:** 3-minute scene-by-scene script with timestamps.
-- [x] **Correct Team Member Information:** Fully specified.
+## 4. Team Information
+- **Feanor & Team LenderX** — System Architecture, TypeScript Domain Services, AWS CDK Infrastructure, React UI, Quantitative Simulation Suite.
